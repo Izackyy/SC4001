@@ -1,0 +1,1828 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+torch 2.11.0+cu130 | device Tesla T4 | 15.6 GB | count 2
+source : /kaggle/input/datasets/isaacwjk21/sc4001-project
+project: /kaggle/working/sc4001/Project
+kiba: 117657 pairs, 0.0% at the censoring floor
+split_cold_target          offsets (117657,)  finite True
+flags present: ['--kmer-residual']
+
+===== hybrid split_cold_target seed4001 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=0.320127 val_mse=0.390319 seconds=7.849
+Epoch 1/100: train_mse=0.320127 val_mse=0.390319 seconds=7.849
+Epoch 2/100: train_mse=0.293488 val_mse=0.406751 seconds=4.221
+Epoch 2/100: train_mse=0.293488 val_mse=0.406751 seconds=4.221
+Epoch 3/100: train_mse=0.279275 val_mse=0.436220 seconds=4.197
+Epoch 3/100: train_mse=0.279275 val_mse=0.436220 seconds=4.197
+Epoch 4/100: train_mse=0.270237 val_mse=0.428535 seconds=4.194
+Epoch 4/100: train_mse=0.270237 val_mse=0.428535 seconds=4.194
+Epoch 5/100: train_mse=0.261051 val_mse=0.404527 seconds=4.201
+Epoch 5/100: train_mse=0.261051 val_mse=0.404527 seconds=4.201
+Epoch 6/100: train_mse=0.255456 val_mse=0.399867 seconds=4.207
+Epoch 6/100: train_mse=0.255456 val_mse=0.399867 seconds=4.207
+Epoch 7/100: train_mse=0.247627 val_mse=0.374974 seconds=4.286
+Epoch 7/100: train_mse=0.247627 val_mse=0.374974 seconds=4.286
+Epoch 8/100: train_mse=0.241085 val_mse=0.441846 seconds=4.211
+Epoch 8/100: train_mse=0.241085 val_mse=0.441846 seconds=4.211
+Epoch 9/100: train_mse=0.234280 val_mse=0.410316 seconds=4.170
+Epoch 9/100: train_mse=0.234280 val_mse=0.410316 seconds=4.170
+Epoch 10/100: train_mse=0.229447 val_mse=0.398737 seconds=4.221
+Epoch 10/100: train_mse=0.229447 val_mse=0.398737 seconds=4.221
+Epoch 11/100: train_mse=0.223029 val_mse=0.426266 seconds=4.199
+Epoch 11/100: train_mse=0.223029 val_mse=0.426266 seconds=4.199
+Epoch 12/100: train_mse=0.217174 val_mse=0.409054 seconds=4.244
+Epoch 12/100: train_mse=0.217174 val_mse=0.409054 seconds=4.244
+Epoch 13/100: train_mse=0.210105 val_mse=0.409668 seconds=4.242
+Epoch 13/100: train_mse=0.210105 val_mse=0.409668 seconds=4.242
+Epoch 14/100: train_mse=0.203605 val_mse=0.394164 seconds=4.319
+Epoch 14/100: train_mse=0.203605 val_mse=0.394164 seconds=4.319
+Epoch 15/100: train_mse=0.199730 val_mse=0.404908 seconds=4.241
+Epoch 15/100: train_mse=0.199730 val_mse=0.404908 seconds=4.241
+Epoch 16/100: train_mse=0.189175 val_mse=0.391458 seconds=4.313
+Epoch 16/100: train_mse=0.189175 val_mse=0.391458 seconds=4.313
+Epoch 17/100: train_mse=0.184699 val_mse=0.422910 seconds=4.289
+Epoch 17/100: train_mse=0.184699 val_mse=0.422910 seconds=4.289
+Epoch 18/100: train_mse=0.175737 val_mse=0.429020 seconds=4.296
+Epoch 18/100: train_mse=0.175737 val_mse=0.429020 seconds=4.296
+Epoch 19/100: train_mse=0.171320 val_mse=0.417581 seconds=4.300
+Epoch 19/100: train_mse=0.171320 val_mse=0.417581 seconds=4.300
+Epoch 20/100: train_mse=0.162694 val_mse=0.426458 seconds=4.298
+Epoch 20/100: train_mse=0.162694 val_mse=0.426458 seconds=4.298
+Epoch 21/100: train_mse=0.158703 val_mse=0.425387 seconds=4.434
+Epoch 21/100: train_mse=0.158703 val_mse=0.425387 seconds=4.434
+Epoch 22/100: train_mse=0.156547 val_mse=0.428537 seconds=4.288
+Epoch 22/100: train_mse=0.156547 val_mse=0.428537 seconds=4.288
+Epoch 23/100: train_mse=0.147948 val_mse=0.421814 seconds=4.293
+Epoch 23/100: train_mse=0.147948 val_mse=0.421814 seconds=4.293
+Epoch 24/100: train_mse=0.139723 val_mse=0.426540 seconds=4.303
+Epoch 24/100: train_mse=0.139723 val_mse=0.426540 seconds=4.303
+Epoch 25/100: train_mse=0.137485 val_mse=0.443554 seconds=4.273
+Epoch 25/100: train_mse=0.137485 val_mse=0.443554 seconds=4.273
+Epoch 26/100: train_mse=0.130140 val_mse=0.435927 seconds=4.316
+Epoch 26/100: train_mse=0.130140 val_mse=0.435927 seconds=4.316
+Epoch 27/100: train_mse=0.123922 val_mse=0.450663 seconds=4.251
+Epoch 27/100: train_mse=0.123922 val_mse=0.450663 seconds=4.251
+Epoch 28/100: train_mse=0.119464 val_mse=0.450505 seconds=4.288
+Epoch 28/100: train_mse=0.119464 val_mse=0.450505 seconds=4.288
+Epoch 29/100: train_mse=0.114629 val_mse=0.465204 seconds=4.277
+Epoch 29/100: train_mse=0.114629 val_mse=0.465204 seconds=4.277
+Epoch 30/100: train_mse=0.112092 val_mse=0.445046 seconds=4.252
+Epoch 30/100: train_mse=0.112092 val_mse=0.445046 seconds=4.252
+Epoch 31/100: train_mse=0.105182 val_mse=0.455035 seconds=4.277
+Epoch 31/100: train_mse=0.105182 val_mse=0.455035 seconds=4.277
+Epoch 32/100: train_mse=0.102061 val_mse=0.454656 seconds=4.294
+Epoch 32/100: train_mse=0.102061 val_mse=0.454656 seconds=4.294
+Epoch 33/100: train_mse=0.099074 val_mse=0.459624 seconds=4.258
+Epoch 33/100: train_mse=0.099074 val_mse=0.459624 seconds=4.258
+Epoch 34/100: train_mse=0.095376 val_mse=0.463752 seconds=4.251
+Epoch 34/100: train_mse=0.095376 val_mse=0.463752 seconds=4.251
+Epoch 35/100: train_mse=0.094242 val_mse=0.456154 seconds=4.277
+Epoch 35/100: train_mse=0.094242 val_mse=0.456154 seconds=4.277
+Epoch 36/100: train_mse=0.097353 val_mse=0.454801 seconds=4.246
+Epoch 36/100: train_mse=0.097353 val_mse=0.454801 seconds=4.246
+Epoch 37/100: train_mse=0.086553 val_mse=0.460326 seconds=4.239
+Epoch 37/100: train_mse=0.086553 val_mse=0.460326 seconds=4.239
+Epoch 38/100: train_mse=0.082804 val_mse=0.465137 seconds=4.290
+Epoch 38/100: train_mse=0.082804 val_mse=0.465137 seconds=4.290
+Epoch 39/100: train_mse=0.080486 val_mse=0.465039 seconds=4.285
+Epoch 39/100: train_mse=0.080486 val_mse=0.465039 seconds=4.285
+Epoch 40/100: train_mse=0.079345 val_mse=0.476086 seconds=4.279
+Epoch 40/100: train_mse=0.079345 val_mse=0.476086 seconds=4.279
+Epoch 41/100: train_mse=0.076936 val_mse=0.464339 seconds=4.262
+Epoch 41/100: train_mse=0.076936 val_mse=0.464339 seconds=4.262
+Epoch 42/100: train_mse=0.073237 val_mse=0.461990 seconds=4.299
+Epoch 42/100: train_mse=0.073237 val_mse=0.461990 seconds=4.299
+Epoch 43/100: train_mse=0.073471 val_mse=0.456386 seconds=4.286
+Epoch 43/100: train_mse=0.073471 val_mse=0.456386 seconds=4.286
+Epoch 44/100: train_mse=0.074296 val_mse=0.448637 seconds=4.319
+Epoch 44/100: train_mse=0.074296 val_mse=0.448637 seconds=4.319
+Epoch 45/100: train_mse=0.073778 val_mse=0.471618 seconds=4.281
+Epoch 45/100: train_mse=0.073778 val_mse=0.471618 seconds=4.281
+Epoch 46/100: train_mse=0.069140 val_mse=0.476529 seconds=4.341
+Epoch 46/100: train_mse=0.069140 val_mse=0.476529 seconds=4.341
+Epoch 47/100: train_mse=0.067066 val_mse=0.469513 seconds=4.309
+Epoch 47/100: train_mse=0.067066 val_mse=0.469513 seconds=4.309
+Epoch 48/100: train_mse=0.064348 val_mse=0.480032 seconds=4.264
+Epoch 48/100: train_mse=0.064348 val_mse=0.480032 seconds=4.264
+Epoch 49/100: train_mse=0.061635 val_mse=0.458225 seconds=4.321
+Epoch 49/100: train_mse=0.061635 val_mse=0.458225 seconds=4.321
+Epoch 50/100: train_mse=0.062664 val_mse=0.449391 seconds=4.264
+Epoch 50/100: train_mse=0.062664 val_mse=0.449391 seconds=4.264
+Epoch 51/100: train_mse=0.062327 val_mse=0.476568 seconds=4.257
+Epoch 51/100: train_mse=0.062327 val_mse=0.476568 seconds=4.257
+Epoch 52/100: train_mse=0.061599 val_mse=0.473737 seconds=4.275
+Epoch 52/100: train_mse=0.061599 val_mse=0.473737 seconds=4.275
+Epoch 53/100: train_mse=0.059314 val_mse=0.477437 seconds=4.259
+Epoch 53/100: train_mse=0.059314 val_mse=0.477437 seconds=4.259
+Epoch 54/100: train_mse=0.056148 val_mse=0.462125 seconds=4.348
+Epoch 54/100: train_mse=0.056148 val_mse=0.462125 seconds=4.348
+Epoch 55/100: train_mse=0.056311 val_mse=0.463459 seconds=4.265
+Epoch 55/100: train_mse=0.056311 val_mse=0.463459 seconds=4.265
+Epoch 56/100: train_mse=0.055298 val_mse=0.483952 seconds=4.281
+Epoch 56/100: train_mse=0.055298 val_mse=0.483952 seconds=4.281
+Epoch 57/100: train_mse=0.055017 val_mse=0.454057 seconds=4.274
+Epoch 57/100: train_mse=0.055017 val_mse=0.454057 seconds=4.274
+Epoch 58/100: train_mse=0.054616 val_mse=0.465985 seconds=4.312
+Epoch 58/100: train_mse=0.054616 val_mse=0.465985 seconds=4.312
+Epoch 59/100: train_mse=0.052726 val_mse=0.469554 seconds=4.257
+Epoch 59/100: train_mse=0.052726 val_mse=0.469554 seconds=4.257
+Epoch 60/100: train_mse=0.052574 val_mse=0.462282 seconds=4.255
+Epoch 60/100: train_mse=0.052574 val_mse=0.462282 seconds=4.255
+Epoch 61/100: train_mse=0.051540 val_mse=0.480737 seconds=4.305
+Epoch 61/100: train_mse=0.051540 val_mse=0.480737 seconds=4.305
+Epoch 62/100: train_mse=0.051188 val_mse=0.485805 seconds=4.293
+Epoch 62/100: train_mse=0.051188 val_mse=0.485805 seconds=4.293
+Epoch 63/100: train_mse=0.050562 val_mse=0.480256 seconds=4.305
+Epoch 63/100: train_mse=0.050562 val_mse=0.480256 seconds=4.305
+Epoch 64/100: train_mse=0.047894 val_mse=0.469885 seconds=4.300
+Epoch 64/100: train_mse=0.047894 val_mse=0.469885 seconds=4.300
+Epoch 65/100: train_mse=0.046945 val_mse=0.472431 seconds=4.286
+Epoch 65/100: train_mse=0.046945 val_mse=0.472431 seconds=4.286
+Epoch 66/100: train_mse=0.048727 val_mse=0.474182 seconds=4.295
+Epoch 66/100: train_mse=0.048727 val_mse=0.474182 seconds=4.295
+Epoch 67/100: train_mse=0.047667 val_mse=0.492675 seconds=4.306
+Epoch 67/100: train_mse=0.047667 val_mse=0.492675 seconds=4.306
+Epoch 68/100: train_mse=0.048365 val_mse=0.466766 seconds=4.297
+Epoch 68/100: train_mse=0.048365 val_mse=0.466766 seconds=4.297
+Epoch 69/100: train_mse=0.046161 val_mse=0.482928 seconds=4.233
+Epoch 69/100: train_mse=0.046161 val_mse=0.482928 seconds=4.233
+Epoch 70/100: train_mse=0.044808 val_mse=0.475383 seconds=4.290
+Epoch 70/100: train_mse=0.044808 val_mse=0.475383 seconds=4.290
+Epoch 71/100: train_mse=0.044697 val_mse=0.471724 seconds=4.266
+Epoch 71/100: train_mse=0.044697 val_mse=0.471724 seconds=4.266
+Epoch 72/100: train_mse=0.044192 val_mse=0.482733 seconds=4.287
+Epoch 72/100: train_mse=0.044192 val_mse=0.482733 seconds=4.287
+Epoch 73/100: train_mse=0.042736 val_mse=0.466218 seconds=4.225
+Epoch 73/100: train_mse=0.042736 val_mse=0.466218 seconds=4.225
+Epoch 74/100: train_mse=0.045428 val_mse=0.482349 seconds=4.269
+Epoch 74/100: train_mse=0.045428 val_mse=0.482349 seconds=4.269
+Epoch 75/100: train_mse=0.043229 val_mse=0.477406 seconds=4.263
+Epoch 75/100: train_mse=0.043229 val_mse=0.477406 seconds=4.263
+Epoch 76/100: train_mse=0.044532 val_mse=0.466594 seconds=4.240
+Epoch 76/100: train_mse=0.044532 val_mse=0.466594 seconds=4.240
+Epoch 77/100: train_mse=0.042082 val_mse=0.466139 seconds=4.313
+Epoch 77/100: train_mse=0.042082 val_mse=0.466139 seconds=4.313
+Epoch 78/100: train_mse=0.042429 val_mse=0.486577 seconds=4.244
+Epoch 78/100: train_mse=0.042429 val_mse=0.486577 seconds=4.244
+Epoch 79/100: train_mse=0.043127 val_mse=0.487312 seconds=4.303
+Epoch 79/100: train_mse=0.043127 val_mse=0.487312 seconds=4.303
+Epoch 80/100: train_mse=0.040201 val_mse=0.482181 seconds=4.242
+Epoch 80/100: train_mse=0.040201 val_mse=0.482181 seconds=4.242
+Epoch 81/100: train_mse=0.040287 val_mse=0.474349 seconds=4.243
+Epoch 81/100: train_mse=0.040287 val_mse=0.474349 seconds=4.243
+Epoch 82/100: train_mse=0.040868 val_mse=0.474548 seconds=4.288
+Epoch 82/100: train_mse=0.040868 val_mse=0.474548 seconds=4.288
+Epoch 83/100: train_mse=0.038952 val_mse=0.474125 seconds=4.271
+Epoch 83/100: train_mse=0.038952 val_mse=0.474125 seconds=4.271
+Epoch 84/100: train_mse=0.038533 val_mse=0.470520 seconds=4.296
+Epoch 84/100: train_mse=0.038533 val_mse=0.470520 seconds=4.296
+Epoch 85/100: train_mse=0.039939 val_mse=0.457526 seconds=4.302
+Epoch 85/100: train_mse=0.039939 val_mse=0.457526 seconds=4.302
+Epoch 86/100: train_mse=0.039706 val_mse=0.455779 seconds=4.290
+Epoch 86/100: train_mse=0.039706 val_mse=0.455779 seconds=4.290
+Epoch 87/100: train_mse=0.038982 val_mse=0.463178 seconds=4.282
+Epoch 87/100: train_mse=0.038982 val_mse=0.463178 seconds=4.282
+Epoch 88/100: train_mse=0.036949 val_mse=0.488490 seconds=4.297
+Epoch 88/100: train_mse=0.036949 val_mse=0.488490 seconds=4.297
+Epoch 89/100: train_mse=0.036181 val_mse=0.474655 seconds=4.295
+Epoch 89/100: train_mse=0.036181 val_mse=0.474655 seconds=4.295
+Epoch 90/100: train_mse=0.035728 val_mse=0.468784 seconds=4.270
+Epoch 90/100: train_mse=0.035728 val_mse=0.468784 seconds=4.270
+Epoch 91/100: train_mse=0.037210 val_mse=0.478034 seconds=4.298
+Epoch 91/100: train_mse=0.037210 val_mse=0.478034 seconds=4.298
+Epoch 92/100: train_mse=0.036055 val_mse=0.464217 seconds=4.235
+Epoch 92/100: train_mse=0.036055 val_mse=0.464217 seconds=4.235
+Epoch 93/100: train_mse=0.036767 val_mse=0.457273 seconds=4.278
+Epoch 93/100: train_mse=0.036767 val_mse=0.457273 seconds=4.278
+Epoch 94/100: train_mse=0.037008 val_mse=0.470272 seconds=4.269
+Epoch 94/100: train_mse=0.037008 val_mse=0.470272 seconds=4.269
+Epoch 95/100: train_mse=0.035391 val_mse=0.466541 seconds=4.240
+Epoch 95/100: train_mse=0.035391 val_mse=0.466541 seconds=4.240
+Epoch 96/100: train_mse=0.034154 val_mse=0.465349 seconds=4.303
+Epoch 96/100: train_mse=0.034154 val_mse=0.465349 seconds=4.303
+Epoch 97/100: train_mse=0.033736 val_mse=0.475902 seconds=4.272
+Epoch 97/100: train_mse=0.033736 val_mse=0.475902 seconds=4.272
+Epoch 98/100: train_mse=0.034338 val_mse=0.479311 seconds=4.297
+Epoch 98/100: train_mse=0.034338 val_mse=0.479311 seconds=4.297
+Epoch 99/100: train_mse=0.034690 val_mse=0.471862 seconds=4.269
+Epoch 99/100: train_mse=0.034690 val_mse=0.471862 seconds=4.269
+Epoch 100/100: train_mse=0.033869 val_mse=0.460577 seconds=4.308
+Epoch 100/100: train_mse=0.033869 val_mse=0.460577 seconds=4.308
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4001
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4001,
+  "smoke": false,
+  "best_epoch": 7,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.3749735050582722,
+      "ci": 0.7517492820251584
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.27953615441923574,
+      "ci": 0.790407862798115
+    }
+  },
+  "total_seconds": 433.64001583699985
+}
+
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4001
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4001,
+  "smoke": false,
+  "best_epoch": 7,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.3749735050582722,
+      "ci": 0.7517492820251584
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.27953615441923574,
+      "ci": 0.790407862798115
+    }
+  },
+  "total_seconds": 433.64001583699985
+}
+
+----- rc=0 wall=7.4 min (4.46 s/epoch) -----
+
+===== control split_cold_target seed4001 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=3.177686 val_mse=0.698186 seconds=5.038
+Epoch 1/100: train_mse=3.177686 val_mse=0.698186 seconds=5.038
+Epoch 2/100: train_mse=0.580387 val_mse=0.779104 seconds=4.339
+Epoch 2/100: train_mse=0.580387 val_mse=0.779104 seconds=4.339
+Epoch 3/100: train_mse=0.560273 val_mse=0.646607 seconds=4.364
+Epoch 3/100: train_mse=0.560273 val_mse=0.646607 seconds=4.364
+Epoch 4/100: train_mse=0.541952 val_mse=0.634285 seconds=4.348
+Epoch 4/100: train_mse=0.541952 val_mse=0.634285 seconds=4.348
+Epoch 5/100: train_mse=0.552082 val_mse=0.702715 seconds=4.395
+Epoch 5/100: train_mse=0.552082 val_mse=0.702715 seconds=4.395
+Epoch 6/100: train_mse=0.527389 val_mse=0.608682 seconds=4.389
+Epoch 6/100: train_mse=0.527389 val_mse=0.608682 seconds=4.389
+Epoch 7/100: train_mse=0.518516 val_mse=0.796324 seconds=4.377
+Epoch 7/100: train_mse=0.518516 val_mse=0.796324 seconds=4.377
+Epoch 8/100: train_mse=0.499616 val_mse=0.626924 seconds=4.355
+Epoch 8/100: train_mse=0.499616 val_mse=0.626924 seconds=4.355
+Epoch 9/100: train_mse=0.515098 val_mse=0.544688 seconds=4.360
+Epoch 9/100: train_mse=0.515098 val_mse=0.544688 seconds=4.360
+Epoch 10/100: train_mse=0.461411 val_mse=0.607534 seconds=4.396
+Epoch 10/100: train_mse=0.461411 val_mse=0.607534 seconds=4.396
+Epoch 11/100: train_mse=0.454071 val_mse=0.529589 seconds=4.343
+Epoch 11/100: train_mse=0.454071 val_mse=0.529589 seconds=4.343
+Epoch 12/100: train_mse=0.452086 val_mse=0.571356 seconds=4.378
+Epoch 12/100: train_mse=0.452086 val_mse=0.571356 seconds=4.378
+Epoch 13/100: train_mse=0.411899 val_mse=0.656965 seconds=4.362
+Epoch 13/100: train_mse=0.411899 val_mse=0.656965 seconds=4.362
+Epoch 14/100: train_mse=0.422612 val_mse=0.514852 seconds=4.377
+Epoch 14/100: train_mse=0.422612 val_mse=0.514852 seconds=4.377
+Epoch 15/100: train_mse=0.396539 val_mse=0.507421 seconds=4.343
+Epoch 15/100: train_mse=0.396539 val_mse=0.507421 seconds=4.343
+Epoch 16/100: train_mse=0.398387 val_mse=0.499015 seconds=4.397
+Epoch 16/100: train_mse=0.398387 val_mse=0.499015 seconds=4.397
+Epoch 17/100: train_mse=0.373566 val_mse=0.643689 seconds=4.303
+Epoch 17/100: train_mse=0.373566 val_mse=0.643689 seconds=4.303
+Epoch 18/100: train_mse=0.378911 val_mse=0.512782 seconds=4.325
+Epoch 18/100: train_mse=0.378911 val_mse=0.512782 seconds=4.325
+Epoch 19/100: train_mse=0.355007 val_mse=0.555586 seconds=4.355
+Epoch 19/100: train_mse=0.355007 val_mse=0.555586 seconds=4.355
+Epoch 20/100: train_mse=0.355134 val_mse=0.746201 seconds=4.303
+Epoch 20/100: train_mse=0.355134 val_mse=0.746201 seconds=4.303
+Epoch 21/100: train_mse=0.342031 val_mse=0.488679 seconds=4.397
+Epoch 21/100: train_mse=0.342031 val_mse=0.488679 seconds=4.397
+Epoch 22/100: train_mse=0.332769 val_mse=0.499880 seconds=4.355
+Epoch 22/100: train_mse=0.332769 val_mse=0.499880 seconds=4.355
+Epoch 23/100: train_mse=0.323628 val_mse=0.486422 seconds=4.363
+Epoch 23/100: train_mse=0.323628 val_mse=0.486422 seconds=4.363
+Epoch 24/100: train_mse=0.322236 val_mse=0.473112 seconds=4.371
+Epoch 24/100: train_mse=0.322236 val_mse=0.473112 seconds=4.371
+Epoch 25/100: train_mse=0.316093 val_mse=0.496958 seconds=4.360
+Epoch 25/100: train_mse=0.316093 val_mse=0.496958 seconds=4.360
+Epoch 26/100: train_mse=0.301181 val_mse=0.506949 seconds=4.352
+Epoch 26/100: train_mse=0.301181 val_mse=0.506949 seconds=4.352
+Epoch 27/100: train_mse=0.292968 val_mse=0.476255 seconds=4.349
+Epoch 27/100: train_mse=0.292968 val_mse=0.476255 seconds=4.349
+Epoch 28/100: train_mse=0.285258 val_mse=0.466914 seconds=4.402
+Epoch 28/100: train_mse=0.285258 val_mse=0.466914 seconds=4.402
+Epoch 29/100: train_mse=0.269965 val_mse=0.446077 seconds=4.347
+Epoch 29/100: train_mse=0.269965 val_mse=0.446077 seconds=4.347
+Epoch 30/100: train_mse=0.270706 val_mse=0.465435 seconds=4.369
+Epoch 30/100: train_mse=0.270706 val_mse=0.465435 seconds=4.369
+Epoch 31/100: train_mse=0.264727 val_mse=0.486633 seconds=4.314
+Epoch 31/100: train_mse=0.264727 val_mse=0.486633 seconds=4.314
+Epoch 32/100: train_mse=0.253006 val_mse=0.484785 seconds=4.385
+Epoch 32/100: train_mse=0.253006 val_mse=0.484785 seconds=4.385
+Epoch 33/100: train_mse=0.248689 val_mse=0.494371 seconds=4.324
+Epoch 33/100: train_mse=0.248689 val_mse=0.494371 seconds=4.324
+Epoch 34/100: train_mse=0.248120 val_mse=0.458103 seconds=4.351
+Epoch 34/100: train_mse=0.248120 val_mse=0.458103 seconds=4.351
+Epoch 35/100: train_mse=0.237478 val_mse=0.474029 seconds=4.402
+Epoch 35/100: train_mse=0.237478 val_mse=0.474029 seconds=4.402
+Epoch 36/100: train_mse=0.239379 val_mse=0.439372 seconds=4.403
+Epoch 36/100: train_mse=0.239379 val_mse=0.439372 seconds=4.403
+Epoch 37/100: train_mse=0.236529 val_mse=0.453350 seconds=4.332
+Epoch 37/100: train_mse=0.236529 val_mse=0.453350 seconds=4.332
+Epoch 38/100: train_mse=0.225030 val_mse=0.468703 seconds=4.363
+Epoch 38/100: train_mse=0.225030 val_mse=0.468703 seconds=4.363
+Epoch 39/100: train_mse=0.216319 val_mse=0.459506 seconds=4.361
+Epoch 39/100: train_mse=0.216319 val_mse=0.459506 seconds=4.361
+Epoch 40/100: train_mse=0.215764 val_mse=0.478205 seconds=4.329
+Epoch 40/100: train_mse=0.215764 val_mse=0.478205 seconds=4.329
+Epoch 41/100: train_mse=0.209365 val_mse=0.447080 seconds=4.370
+Epoch 41/100: train_mse=0.209365 val_mse=0.447080 seconds=4.370
+Epoch 42/100: train_mse=0.202456 val_mse=0.455594 seconds=4.296
+Epoch 42/100: train_mse=0.202456 val_mse=0.455594 seconds=4.296
+Epoch 43/100: train_mse=0.201767 val_mse=0.446950 seconds=4.325
+Epoch 43/100: train_mse=0.201767 val_mse=0.446950 seconds=4.325
+Epoch 44/100: train_mse=0.195388 val_mse=0.444857 seconds=4.362
+Epoch 44/100: train_mse=0.195388 val_mse=0.444857 seconds=4.362
+Epoch 45/100: train_mse=0.195221 val_mse=0.450048 seconds=4.311
+Epoch 45/100: train_mse=0.195221 val_mse=0.450048 seconds=4.311
+Epoch 46/100: train_mse=0.189004 val_mse=0.416811 seconds=4.349
+Epoch 46/100: train_mse=0.189004 val_mse=0.416811 seconds=4.349
+Epoch 47/100: train_mse=0.176466 val_mse=0.469447 seconds=4.289
+Epoch 47/100: train_mse=0.176466 val_mse=0.469447 seconds=4.289
+Epoch 48/100: train_mse=0.176314 val_mse=0.466474 seconds=4.353
+Epoch 48/100: train_mse=0.176314 val_mse=0.466474 seconds=4.353
+Epoch 49/100: train_mse=0.168273 val_mse=0.546760 seconds=4.305
+Epoch 49/100: train_mse=0.168273 val_mse=0.546760 seconds=4.305
+Epoch 50/100: train_mse=0.171581 val_mse=0.413131 seconds=4.339
+Epoch 50/100: train_mse=0.171581 val_mse=0.413131 seconds=4.339
+Epoch 51/100: train_mse=0.164321 val_mse=0.447593 seconds=4.370
+Epoch 51/100: train_mse=0.164321 val_mse=0.447593 seconds=4.370
+Epoch 52/100: train_mse=0.159108 val_mse=0.443265 seconds=4.337
+Epoch 52/100: train_mse=0.159108 val_mse=0.443265 seconds=4.337
+Epoch 53/100: train_mse=0.155992 val_mse=0.418341 seconds=4.367
+Epoch 53/100: train_mse=0.155992 val_mse=0.418341 seconds=4.367
+Epoch 54/100: train_mse=0.149706 val_mse=0.439970 seconds=4.365
+Epoch 54/100: train_mse=0.149706 val_mse=0.439970 seconds=4.365
+Epoch 55/100: train_mse=0.146913 val_mse=0.426990 seconds=4.336
+Epoch 55/100: train_mse=0.146913 val_mse=0.426990 seconds=4.336
+Epoch 56/100: train_mse=0.145619 val_mse=0.421100 seconds=4.331
+Epoch 56/100: train_mse=0.145619 val_mse=0.421100 seconds=4.331
+Epoch 57/100: train_mse=0.138826 val_mse=0.433262 seconds=4.299
+Epoch 57/100: train_mse=0.138826 val_mse=0.433262 seconds=4.299
+Epoch 58/100: train_mse=0.138492 val_mse=0.425333 seconds=4.351
+Epoch 58/100: train_mse=0.138492 val_mse=0.425333 seconds=4.351
+Epoch 59/100: train_mse=0.129898 val_mse=0.419429 seconds=4.327
+Epoch 59/100: train_mse=0.129898 val_mse=0.419429 seconds=4.327
+Epoch 60/100: train_mse=0.126595 val_mse=0.416402 seconds=4.369
+Epoch 60/100: train_mse=0.126595 val_mse=0.416402 seconds=4.369
+Epoch 61/100: train_mse=0.125918 val_mse=0.407710 seconds=4.331
+Epoch 61/100: train_mse=0.125918 val_mse=0.407710 seconds=4.331
+Epoch 62/100: train_mse=0.121019 val_mse=0.414552 seconds=4.371
+Epoch 62/100: train_mse=0.121019 val_mse=0.414552 seconds=4.371
+Epoch 63/100: train_mse=0.117767 val_mse=0.431768 seconds=4.318
+Epoch 63/100: train_mse=0.117767 val_mse=0.431768 seconds=4.318
+Epoch 64/100: train_mse=0.119897 val_mse=0.432929 seconds=4.320
+Epoch 64/100: train_mse=0.119897 val_mse=0.432929 seconds=4.320
+Epoch 65/100: train_mse=0.113882 val_mse=0.426889 seconds=4.313
+Epoch 65/100: train_mse=0.113882 val_mse=0.426889 seconds=4.313
+Epoch 66/100: train_mse=0.109636 val_mse=0.417449 seconds=4.308
+Epoch 66/100: train_mse=0.109636 val_mse=0.417449 seconds=4.308
+Epoch 67/100: train_mse=0.108698 val_mse=0.412779 seconds=4.330
+Epoch 67/100: train_mse=0.108698 val_mse=0.412779 seconds=4.330
+Epoch 68/100: train_mse=0.102942 val_mse=0.418977 seconds=4.342
+Epoch 68/100: train_mse=0.102942 val_mse=0.418977 seconds=4.342
+Epoch 69/100: train_mse=0.107146 val_mse=0.405777 seconds=4.366
+Epoch 69/100: train_mse=0.107146 val_mse=0.405777 seconds=4.366
+Epoch 70/100: train_mse=0.096944 val_mse=0.419211 seconds=4.280
+Epoch 70/100: train_mse=0.096944 val_mse=0.419211 seconds=4.280
+Epoch 71/100: train_mse=0.096996 val_mse=0.456016 seconds=4.361
+Epoch 71/100: train_mse=0.096996 val_mse=0.456016 seconds=4.361
+Epoch 72/100: train_mse=0.098501 val_mse=0.412586 seconds=4.322
+Epoch 72/100: train_mse=0.098501 val_mse=0.412586 seconds=4.322
+Epoch 73/100: train_mse=0.098414 val_mse=0.421717 seconds=4.339
+Epoch 73/100: train_mse=0.098414 val_mse=0.421717 seconds=4.339
+Epoch 74/100: train_mse=0.094064 val_mse=0.419295 seconds=4.368
+Epoch 74/100: train_mse=0.094064 val_mse=0.419295 seconds=4.368
+Epoch 75/100: train_mse=0.091986 val_mse=0.420987 seconds=4.319
+Epoch 75/100: train_mse=0.091986 val_mse=0.420987 seconds=4.319
+Epoch 76/100: train_mse=0.090805 val_mse=0.413803 seconds=4.354
+Epoch 76/100: train_mse=0.090805 val_mse=0.413803 seconds=4.354
+Epoch 77/100: train_mse=0.086856 val_mse=0.413038 seconds=4.411
+Epoch 77/100: train_mse=0.086856 val_mse=0.413038 seconds=4.411
+Epoch 78/100: train_mse=0.087071 val_mse=0.403249 seconds=4.398
+Epoch 78/100: train_mse=0.087071 val_mse=0.403249 seconds=4.398
+Epoch 79/100: train_mse=0.084098 val_mse=0.436304 seconds=4.358
+Epoch 79/100: train_mse=0.084098 val_mse=0.436304 seconds=4.358
+Epoch 80/100: train_mse=0.082573 val_mse=0.422402 seconds=4.379
+Epoch 80/100: train_mse=0.082573 val_mse=0.422402 seconds=4.379
+Epoch 81/100: train_mse=0.079877 val_mse=0.421735 seconds=4.326
+Epoch 81/100: train_mse=0.079877 val_mse=0.421735 seconds=4.326
+Epoch 82/100: train_mse=0.078839 val_mse=0.418253 seconds=4.369
+Epoch 82/100: train_mse=0.078839 val_mse=0.418253 seconds=4.369
+Epoch 83/100: train_mse=0.078379 val_mse=0.419404 seconds=4.369
+Epoch 83/100: train_mse=0.078379 val_mse=0.419404 seconds=4.369
+Epoch 84/100: train_mse=0.079297 val_mse=0.417171 seconds=4.336
+Epoch 84/100: train_mse=0.079297 val_mse=0.417171 seconds=4.336
+Epoch 85/100: train_mse=0.078274 val_mse=0.423470 seconds=4.370
+Epoch 85/100: train_mse=0.078274 val_mse=0.423470 seconds=4.370
+Epoch 86/100: train_mse=0.075551 val_mse=0.406339 seconds=4.339
+Epoch 86/100: train_mse=0.075551 val_mse=0.406339 seconds=4.339
+Epoch 87/100: train_mse=0.074750 val_mse=0.411434 seconds=4.331
+Epoch 87/100: train_mse=0.074750 val_mse=0.411434 seconds=4.331
+Epoch 88/100: train_mse=0.073051 val_mse=0.419784 seconds=4.380
+Epoch 88/100: train_mse=0.073051 val_mse=0.419784 seconds=4.380
+Epoch 89/100: train_mse=0.072287 val_mse=0.408234 seconds=4.354
+Epoch 89/100: train_mse=0.072287 val_mse=0.408234 seconds=4.354
+Epoch 90/100: train_mse=0.070802 val_mse=0.417618 seconds=4.446
+Epoch 90/100: train_mse=0.070802 val_mse=0.417618 seconds=4.446
+Epoch 91/100: train_mse=0.069773 val_mse=0.405738 seconds=4.316
+Epoch 91/100: train_mse=0.069773 val_mse=0.405738 seconds=4.316
+Epoch 92/100: train_mse=0.078840 val_mse=0.429448 seconds=4.386
+Epoch 92/100: train_mse=0.078840 val_mse=0.429448 seconds=4.386
+Epoch 93/100: train_mse=0.072979 val_mse=0.414871 seconds=4.359
+Epoch 93/100: train_mse=0.072979 val_mse=0.414871 seconds=4.359
+Epoch 94/100: train_mse=0.068425 val_mse=0.416042 seconds=4.401
+Epoch 94/100: train_mse=0.068425 val_mse=0.416042 seconds=4.401
+Epoch 95/100: train_mse=0.063655 val_mse=0.411561 seconds=4.360
+Epoch 95/100: train_mse=0.063655 val_mse=0.411561 seconds=4.360
+Epoch 96/100: train_mse=0.063276 val_mse=0.406018 seconds=4.355
+Epoch 96/100: train_mse=0.063276 val_mse=0.406018 seconds=4.355
+Epoch 97/100: train_mse=0.062717 val_mse=0.413496 seconds=4.322
+Epoch 97/100: train_mse=0.062717 val_mse=0.413496 seconds=4.322
+Epoch 98/100: train_mse=0.060770 val_mse=0.410752 seconds=4.329
+Epoch 98/100: train_mse=0.060770 val_mse=0.410752 seconds=4.329
+Epoch 99/100: train_mse=0.060766 val_mse=0.419857 seconds=4.411
+Epoch 99/100: train_mse=0.060766 val_mse=0.419857 seconds=4.411
+Epoch 100/100: train_mse=0.059251 val_mse=0.413287 seconds=4.311
+Epoch 100/100: train_mse=0.059251 val_mse=0.413287 seconds=4.311
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4001
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4001,
+  "smoke": false,
+  "best_epoch": 78,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.4032489595559713,
+      "ci": 0.738428559640607
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.29301153844742567,
+      "ci": 0.7799404959632976
+    }
+  },
+  "total_seconds": 438.21365708099984
+}
+
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4001
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4001,
+  "smoke": false,
+  "best_epoch": 78,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.4032489595559713,
+      "ci": 0.738428559640607
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.29301153844742567,
+      "ci": 0.7799404959632976
+    }
+  },
+  "total_seconds": 438.21365708099984
+}
+
+----- rc=0 wall=7.4 min (4.46 s/epoch) -----
+
+===== hybrid split_cold_target seed4002 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=0.324546 val_mse=0.365274 seconds=4.980
+Epoch 1/100: train_mse=0.324546 val_mse=0.365274 seconds=4.980
+Epoch 2/100: train_mse=0.300180 val_mse=0.375912 seconds=4.346
+Epoch 2/100: train_mse=0.300180 val_mse=0.375912 seconds=4.346
+Epoch 3/100: train_mse=0.284404 val_mse=0.385359 seconds=4.329
+Epoch 3/100: train_mse=0.284404 val_mse=0.385359 seconds=4.329
+Epoch 4/100: train_mse=0.273462 val_mse=0.386778 seconds=4.401
+Epoch 4/100: train_mse=0.273462 val_mse=0.386778 seconds=4.401
+Epoch 5/100: train_mse=0.262282 val_mse=0.377607 seconds=4.375
+Epoch 5/100: train_mse=0.262282 val_mse=0.377607 seconds=4.375
+Epoch 6/100: train_mse=0.252326 val_mse=0.392300 seconds=4.414
+Epoch 6/100: train_mse=0.252326 val_mse=0.392300 seconds=4.414
+Epoch 7/100: train_mse=0.244274 val_mse=0.369766 seconds=4.394
+Epoch 7/100: train_mse=0.244274 val_mse=0.369766 seconds=4.394
+Epoch 8/100: train_mse=0.236760 val_mse=0.382700 seconds=4.378
+Epoch 8/100: train_mse=0.236760 val_mse=0.382700 seconds=4.378
+Epoch 9/100: train_mse=0.228041 val_mse=0.411141 seconds=4.329
+Epoch 9/100: train_mse=0.228041 val_mse=0.411141 seconds=4.329
+Epoch 10/100: train_mse=0.218791 val_mse=0.391293 seconds=4.350
+Epoch 10/100: train_mse=0.218791 val_mse=0.391293 seconds=4.350
+Epoch 11/100: train_mse=0.211747 val_mse=0.400639 seconds=4.322
+Epoch 11/100: train_mse=0.211747 val_mse=0.400639 seconds=4.322
+Epoch 12/100: train_mse=0.204347 val_mse=0.393856 seconds=4.301
+Epoch 12/100: train_mse=0.204347 val_mse=0.393856 seconds=4.301
+Epoch 13/100: train_mse=0.196415 val_mse=0.421203 seconds=4.344
+Epoch 13/100: train_mse=0.196415 val_mse=0.421203 seconds=4.344
+Epoch 14/100: train_mse=0.189856 val_mse=0.425704 seconds=4.321
+Epoch 14/100: train_mse=0.189856 val_mse=0.425704 seconds=4.321
+Epoch 15/100: train_mse=0.180190 val_mse=0.464713 seconds=4.356
+Epoch 15/100: train_mse=0.180190 val_mse=0.464713 seconds=4.356
+Epoch 16/100: train_mse=0.171898 val_mse=0.439360 seconds=4.325
+Epoch 16/100: train_mse=0.171898 val_mse=0.439360 seconds=4.325
+Epoch 17/100: train_mse=0.166083 val_mse=0.444531 seconds=4.357
+Epoch 17/100: train_mse=0.166083 val_mse=0.444531 seconds=4.357
+Epoch 18/100: train_mse=0.159878 val_mse=0.450855 seconds=4.328
+Epoch 18/100: train_mse=0.159878 val_mse=0.450855 seconds=4.328
+Epoch 19/100: train_mse=0.155482 val_mse=0.455568 seconds=4.327
+Epoch 19/100: train_mse=0.155482 val_mse=0.455568 seconds=4.327
+Epoch 20/100: train_mse=0.146437 val_mse=0.449753 seconds=4.352
+Epoch 20/100: train_mse=0.146437 val_mse=0.449753 seconds=4.352
+Epoch 21/100: train_mse=0.141187 val_mse=0.455758 seconds=4.364
+Epoch 21/100: train_mse=0.141187 val_mse=0.455758 seconds=4.364
+Epoch 22/100: train_mse=0.133896 val_mse=0.460569 seconds=4.352
+Epoch 22/100: train_mse=0.133896 val_mse=0.460569 seconds=4.352
+Epoch 23/100: train_mse=0.127269 val_mse=0.442696 seconds=4.286
+Epoch 23/100: train_mse=0.127269 val_mse=0.442696 seconds=4.286
+Epoch 24/100: train_mse=0.123364 val_mse=0.481256 seconds=4.378
+Epoch 24/100: train_mse=0.123364 val_mse=0.481256 seconds=4.378
+Epoch 25/100: train_mse=0.115652 val_mse=0.471256 seconds=4.320
+Epoch 25/100: train_mse=0.115652 val_mse=0.471256 seconds=4.320
+Epoch 26/100: train_mse=0.113777 val_mse=0.446197 seconds=4.329
+Epoch 26/100: train_mse=0.113777 val_mse=0.446197 seconds=4.329
+Epoch 27/100: train_mse=0.108682 val_mse=0.468070 seconds=4.370
+Epoch 27/100: train_mse=0.108682 val_mse=0.468070 seconds=4.370
+Epoch 28/100: train_mse=0.100902 val_mse=0.486980 seconds=4.287
+Epoch 28/100: train_mse=0.100902 val_mse=0.486980 seconds=4.287
+Epoch 29/100: train_mse=0.097530 val_mse=0.483859 seconds=4.341
+Epoch 29/100: train_mse=0.097530 val_mse=0.483859 seconds=4.341
+Epoch 30/100: train_mse=0.095772 val_mse=0.492932 seconds=4.318
+Epoch 30/100: train_mse=0.095772 val_mse=0.492932 seconds=4.318
+Epoch 31/100: train_mse=0.092931 val_mse=0.491115 seconds=4.323
+Epoch 31/100: train_mse=0.092931 val_mse=0.491115 seconds=4.323
+Epoch 32/100: train_mse=0.087031 val_mse=0.464646 seconds=4.352
+Epoch 32/100: train_mse=0.087031 val_mse=0.464646 seconds=4.352
+Epoch 33/100: train_mse=0.082896 val_mse=0.505183 seconds=4.316
+Epoch 33/100: train_mse=0.082896 val_mse=0.505183 seconds=4.316
+Epoch 34/100: train_mse=0.081315 val_mse=0.478388 seconds=4.360
+Epoch 34/100: train_mse=0.081315 val_mse=0.478388 seconds=4.360
+Epoch 35/100: train_mse=0.079109 val_mse=0.490718 seconds=4.329
+Epoch 35/100: train_mse=0.079109 val_mse=0.490718 seconds=4.329
+Epoch 36/100: train_mse=0.077760 val_mse=0.507397 seconds=4.360
+Epoch 36/100: train_mse=0.077760 val_mse=0.507397 seconds=4.360
+Epoch 37/100: train_mse=0.079477 val_mse=0.527713 seconds=4.328
+Epoch 37/100: train_mse=0.079477 val_mse=0.527713 seconds=4.328
+Epoch 38/100: train_mse=0.072572 val_mse=0.492296 seconds=4.344
+Epoch 38/100: train_mse=0.072572 val_mse=0.492296 seconds=4.344
+Epoch 39/100: train_mse=0.069151 val_mse=0.493751 seconds=4.351
+Epoch 39/100: train_mse=0.069151 val_mse=0.493751 seconds=4.351
+Epoch 40/100: train_mse=0.067370 val_mse=0.502142 seconds=4.364
+Epoch 40/100: train_mse=0.067370 val_mse=0.502142 seconds=4.364
+Epoch 41/100: train_mse=0.064374 val_mse=0.507337 seconds=4.307
+Epoch 41/100: train_mse=0.064374 val_mse=0.507337 seconds=4.307
+Epoch 42/100: train_mse=0.064462 val_mse=0.499450 seconds=4.334
+Epoch 42/100: train_mse=0.064462 val_mse=0.499450 seconds=4.334
+Epoch 43/100: train_mse=0.062121 val_mse=0.505167 seconds=4.366
+Epoch 43/100: train_mse=0.062121 val_mse=0.505167 seconds=4.366
+Epoch 44/100: train_mse=0.061832 val_mse=0.512806 seconds=4.330
+Epoch 44/100: train_mse=0.061832 val_mse=0.512806 seconds=4.330
+Epoch 45/100: train_mse=0.059894 val_mse=0.511690 seconds=4.344
+Epoch 45/100: train_mse=0.059894 val_mse=0.511690 seconds=4.344
+Epoch 46/100: train_mse=0.056986 val_mse=0.519655 seconds=4.335
+Epoch 46/100: train_mse=0.056986 val_mse=0.519655 seconds=4.335
+Epoch 47/100: train_mse=0.060944 val_mse=0.505928 seconds=4.367
+Epoch 47/100: train_mse=0.060944 val_mse=0.505928 seconds=4.367
+Epoch 48/100: train_mse=0.056579 val_mse=0.501672 seconds=4.332
+Epoch 48/100: train_mse=0.056579 val_mse=0.501672 seconds=4.332
+Epoch 49/100: train_mse=0.054534 val_mse=0.502802 seconds=4.302
+Epoch 49/100: train_mse=0.054534 val_mse=0.502802 seconds=4.302
+Epoch 50/100: train_mse=0.053466 val_mse=0.500468 seconds=4.333
+Epoch 50/100: train_mse=0.053466 val_mse=0.500468 seconds=4.333
+Epoch 51/100: train_mse=0.052929 val_mse=0.520489 seconds=4.320
+Epoch 51/100: train_mse=0.052929 val_mse=0.520489 seconds=4.320
+Epoch 52/100: train_mse=0.050502 val_mse=0.517366 seconds=4.350
+Epoch 52/100: train_mse=0.050502 val_mse=0.517366 seconds=4.350
+Epoch 53/100: train_mse=0.049324 val_mse=0.518450 seconds=4.309
+Epoch 53/100: train_mse=0.049324 val_mse=0.518450 seconds=4.309
+Epoch 54/100: train_mse=0.050559 val_mse=0.508375 seconds=4.370
+Epoch 54/100: train_mse=0.050559 val_mse=0.508375 seconds=4.370
+Epoch 55/100: train_mse=0.049875 val_mse=0.494445 seconds=4.295
+Epoch 55/100: train_mse=0.049875 val_mse=0.494445 seconds=4.295
+Epoch 56/100: train_mse=0.048180 val_mse=0.523852 seconds=4.356
+Epoch 56/100: train_mse=0.048180 val_mse=0.523852 seconds=4.356
+Epoch 57/100: train_mse=0.046343 val_mse=0.506246 seconds=4.285
+Epoch 57/100: train_mse=0.046343 val_mse=0.506246 seconds=4.285
+Epoch 58/100: train_mse=0.045274 val_mse=0.497567 seconds=4.325
+Epoch 58/100: train_mse=0.045274 val_mse=0.497567 seconds=4.325
+Epoch 59/100: train_mse=0.044936 val_mse=0.510783 seconds=4.330
+Epoch 59/100: train_mse=0.044936 val_mse=0.510783 seconds=4.330
+Epoch 60/100: train_mse=0.045182 val_mse=0.524384 seconds=4.277
+Epoch 60/100: train_mse=0.045182 val_mse=0.524384 seconds=4.277
+Epoch 61/100: train_mse=0.044026 val_mse=0.505911 seconds=4.328
+Epoch 61/100: train_mse=0.044026 val_mse=0.505911 seconds=4.328
+Epoch 62/100: train_mse=0.043136 val_mse=0.502922 seconds=4.318
+Epoch 62/100: train_mse=0.043136 val_mse=0.502922 seconds=4.318
+Epoch 63/100: train_mse=0.042055 val_mse=0.507532 seconds=4.336
+Epoch 63/100: train_mse=0.042055 val_mse=0.507532 seconds=4.336
+Epoch 64/100: train_mse=0.045638 val_mse=0.497605 seconds=4.312
+Epoch 64/100: train_mse=0.045638 val_mse=0.497605 seconds=4.312
+Epoch 65/100: train_mse=0.042195 val_mse=0.513291 seconds=4.325
+Epoch 65/100: train_mse=0.042195 val_mse=0.513291 seconds=4.325
+Epoch 66/100: train_mse=0.040305 val_mse=0.496356 seconds=4.337
+Epoch 66/100: train_mse=0.040305 val_mse=0.496356 seconds=4.337
+Epoch 67/100: train_mse=0.038954 val_mse=0.504341 seconds=4.308
+Epoch 67/100: train_mse=0.038954 val_mse=0.504341 seconds=4.308
+Epoch 68/100: train_mse=0.038492 val_mse=0.499174 seconds=4.346
+Epoch 68/100: train_mse=0.038492 val_mse=0.499174 seconds=4.346
+Epoch 69/100: train_mse=0.039969 val_mse=0.509259 seconds=4.316
+Epoch 69/100: train_mse=0.039969 val_mse=0.509259 seconds=4.316
+Epoch 70/100: train_mse=0.038556 val_mse=0.519832 seconds=4.380
+Epoch 70/100: train_mse=0.038556 val_mse=0.519832 seconds=4.380
+Epoch 71/100: train_mse=0.039409 val_mse=0.519673 seconds=4.342
+Epoch 71/100: train_mse=0.039409 val_mse=0.519673 seconds=4.342
+Epoch 72/100: train_mse=0.037335 val_mse=0.510735 seconds=4.359
+Epoch 72/100: train_mse=0.037335 val_mse=0.510735 seconds=4.359
+Epoch 73/100: train_mse=0.036280 val_mse=0.513656 seconds=4.316
+Epoch 73/100: train_mse=0.036280 val_mse=0.513656 seconds=4.316
+Epoch 74/100: train_mse=0.036198 val_mse=0.507574 seconds=4.301
+Epoch 74/100: train_mse=0.036198 val_mse=0.507574 seconds=4.301
+Epoch 75/100: train_mse=0.037329 val_mse=0.509860 seconds=4.366
+Epoch 75/100: train_mse=0.037329 val_mse=0.509860 seconds=4.366
+Epoch 76/100: train_mse=0.045773 val_mse=0.531795 seconds=4.354
+Epoch 76/100: train_mse=0.045773 val_mse=0.531795 seconds=4.354
+Epoch 77/100: train_mse=0.036811 val_mse=0.509265 seconds=4.395
+Epoch 77/100: train_mse=0.036811 val_mse=0.509265 seconds=4.395
+Epoch 78/100: train_mse=0.036229 val_mse=0.519472 seconds=4.343
+Epoch 78/100: train_mse=0.036229 val_mse=0.519472 seconds=4.343
+Epoch 79/100: train_mse=0.035166 val_mse=0.507671 seconds=4.342
+Epoch 79/100: train_mse=0.035166 val_mse=0.507671 seconds=4.342
+Epoch 80/100: train_mse=0.033375 val_mse=0.514912 seconds=4.317
+Epoch 80/100: train_mse=0.033375 val_mse=0.514912 seconds=4.317
+Epoch 81/100: train_mse=0.032962 val_mse=0.518340 seconds=4.318
+Epoch 81/100: train_mse=0.032962 val_mse=0.518340 seconds=4.318
+Epoch 82/100: train_mse=0.034245 val_mse=0.524510 seconds=4.342
+Epoch 82/100: train_mse=0.034245 val_mse=0.524510 seconds=4.342
+Epoch 83/100: train_mse=0.033458 val_mse=0.521884 seconds=4.313
+Epoch 83/100: train_mse=0.033458 val_mse=0.521884 seconds=4.313
+Epoch 84/100: train_mse=0.032909 val_mse=0.517553 seconds=4.349
+Epoch 84/100: train_mse=0.032909 val_mse=0.517553 seconds=4.349
+Epoch 85/100: train_mse=0.032572 val_mse=0.528646 seconds=4.304
+Epoch 85/100: train_mse=0.032572 val_mse=0.528646 seconds=4.304
+Epoch 86/100: train_mse=0.033057 val_mse=0.528614 seconds=4.337
+Epoch 86/100: train_mse=0.033057 val_mse=0.528614 seconds=4.337
+Epoch 87/100: train_mse=0.032320 val_mse=0.514901 seconds=4.319
+Epoch 87/100: train_mse=0.032320 val_mse=0.514901 seconds=4.319
+Epoch 88/100: train_mse=0.032635 val_mse=0.525128 seconds=4.367
+Epoch 88/100: train_mse=0.032635 val_mse=0.525128 seconds=4.367
+Epoch 89/100: train_mse=0.031323 val_mse=0.526544 seconds=4.339
+Epoch 89/100: train_mse=0.031323 val_mse=0.526544 seconds=4.339
+Epoch 90/100: train_mse=0.034027 val_mse=0.512607 seconds=4.346
+Epoch 90/100: train_mse=0.034027 val_mse=0.512607 seconds=4.346
+Epoch 91/100: train_mse=0.031992 val_mse=0.519886 seconds=4.334
+Epoch 91/100: train_mse=0.031992 val_mse=0.519886 seconds=4.334
+Epoch 92/100: train_mse=0.032470 val_mse=0.515401 seconds=4.316
+Epoch 92/100: train_mse=0.032470 val_mse=0.515401 seconds=4.316
+Epoch 93/100: train_mse=0.031498 val_mse=0.508604 seconds=4.331
+Epoch 93/100: train_mse=0.031498 val_mse=0.508604 seconds=4.331
+Epoch 94/100: train_mse=0.030493 val_mse=0.512521 seconds=4.318
+Epoch 94/100: train_mse=0.030493 val_mse=0.512521 seconds=4.318
+Epoch 95/100: train_mse=0.028884 val_mse=0.510574 seconds=4.350
+Epoch 95/100: train_mse=0.028884 val_mse=0.510574 seconds=4.350
+Epoch 96/100: train_mse=0.029223 val_mse=0.489121 seconds=4.313
+Epoch 96/100: train_mse=0.029223 val_mse=0.489121 seconds=4.313
+Epoch 97/100: train_mse=0.029040 val_mse=0.521561 seconds=4.286
+Epoch 97/100: train_mse=0.029040 val_mse=0.521561 seconds=4.286
+Epoch 98/100: train_mse=0.028758 val_mse=0.493734 seconds=4.363
+Epoch 98/100: train_mse=0.028758 val_mse=0.493734 seconds=4.363
+Epoch 99/100: train_mse=0.028862 val_mse=0.515957 seconds=4.323
+Epoch 99/100: train_mse=0.028862 val_mse=0.515957 seconds=4.323
+Epoch 100/100: train_mse=0.029236 val_mse=0.504027 seconds=4.390
+Epoch 100/100: train_mse=0.029236 val_mse=0.504027 seconds=4.390
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4002
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4002,
+  "smoke": false,
+  "best_epoch": 1,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.365273974422758,
+      "ci": 0.7572697879741689
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.2786294099379551,
+      "ci": 0.7944187845691143
+    }
+  },
+  "total_seconds": 436.66740648899963
+}
+
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4002
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4002,
+  "smoke": false,
+  "best_epoch": 1,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.365273974422758,
+      "ci": 0.7572697879741689
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.2786294099379551,
+      "ci": 0.7944187845691143
+    }
+  },
+  "total_seconds": 436.66740648899963
+}
+
+----- rc=0 wall=7.4 min (4.44 s/epoch) -----
+
+===== control split_cold_target seed4002 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=2.669259 val_mse=0.684554 seconds=4.932
+Epoch 1/100: train_mse=2.669259 val_mse=0.684554 seconds=4.932
+Epoch 2/100: train_mse=0.576901 val_mse=0.613369 seconds=4.236
+Epoch 2/100: train_mse=0.576901 val_mse=0.613369 seconds=4.236
+Epoch 3/100: train_mse=0.558025 val_mse=0.605106 seconds=4.289
+Epoch 3/100: train_mse=0.558025 val_mse=0.605106 seconds=4.289
+Epoch 4/100: train_mse=0.560754 val_mse=0.597037 seconds=4.277
+Epoch 4/100: train_mse=0.560754 val_mse=0.597037 seconds=4.277
+Epoch 5/100: train_mse=0.534738 val_mse=0.774406 seconds=4.322
+Epoch 5/100: train_mse=0.534738 val_mse=0.774406 seconds=4.322
+Epoch 6/100: train_mse=0.519607 val_mse=0.609479 seconds=4.298
+Epoch 6/100: train_mse=0.519607 val_mse=0.609479 seconds=4.298
+Epoch 7/100: train_mse=0.520349 val_mse=0.593925 seconds=4.326
+Epoch 7/100: train_mse=0.520349 val_mse=0.593925 seconds=4.326
+Epoch 8/100: train_mse=0.504411 val_mse=0.568843 seconds=4.318
+Epoch 8/100: train_mse=0.504411 val_mse=0.568843 seconds=4.318
+Epoch 9/100: train_mse=0.485422 val_mse=0.770251 seconds=4.303
+Epoch 9/100: train_mse=0.485422 val_mse=0.770251 seconds=4.303
+Epoch 10/100: train_mse=0.467439 val_mse=0.517158 seconds=4.325
+Epoch 10/100: train_mse=0.467439 val_mse=0.517158 seconds=4.325
+Epoch 11/100: train_mse=0.430402 val_mse=0.513044 seconds=4.279
+Epoch 11/100: train_mse=0.430402 val_mse=0.513044 seconds=4.279
+Epoch 12/100: train_mse=0.415751 val_mse=0.632632 seconds=4.310
+Epoch 12/100: train_mse=0.415751 val_mse=0.632632 seconds=4.310
+Epoch 13/100: train_mse=0.403580 val_mse=0.505351 seconds=4.288
+Epoch 13/100: train_mse=0.403580 val_mse=0.505351 seconds=4.288
+Epoch 14/100: train_mse=0.389486 val_mse=0.552159 seconds=4.306
+Epoch 14/100: train_mse=0.389486 val_mse=0.552159 seconds=4.306
+Epoch 15/100: train_mse=0.385046 val_mse=0.544282 seconds=4.407
+Epoch 15/100: train_mse=0.385046 val_mse=0.544282 seconds=4.407
+Epoch 16/100: train_mse=0.374441 val_mse=0.509230 seconds=4.276
+Epoch 16/100: train_mse=0.374441 val_mse=0.509230 seconds=4.276
+Epoch 17/100: train_mse=0.361552 val_mse=0.630775 seconds=4.262
+Epoch 17/100: train_mse=0.361552 val_mse=0.630775 seconds=4.262
+Epoch 18/100: train_mse=0.363329 val_mse=0.474485 seconds=4.256
+Epoch 18/100: train_mse=0.363329 val_mse=0.474485 seconds=4.256
+Epoch 19/100: train_mse=0.348792 val_mse=0.470550 seconds=4.313
+Epoch 19/100: train_mse=0.348792 val_mse=0.470550 seconds=4.313
+Epoch 20/100: train_mse=0.347054 val_mse=0.500149 seconds=4.297
+Epoch 20/100: train_mse=0.347054 val_mse=0.500149 seconds=4.297
+Epoch 21/100: train_mse=0.331593 val_mse=0.541257 seconds=4.278
+Epoch 21/100: train_mse=0.331593 val_mse=0.541257 seconds=4.278
+Epoch 22/100: train_mse=0.319273 val_mse=0.466401 seconds=4.276
+Epoch 22/100: train_mse=0.319273 val_mse=0.466401 seconds=4.276
+Epoch 23/100: train_mse=0.310877 val_mse=0.500503 seconds=4.290
+Epoch 23/100: train_mse=0.310877 val_mse=0.500503 seconds=4.290
+Epoch 24/100: train_mse=0.318141 val_mse=0.516359 seconds=4.299
+Epoch 24/100: train_mse=0.318141 val_mse=0.516359 seconds=4.299
+Epoch 25/100: train_mse=0.291284 val_mse=0.450505 seconds=4.272
+Epoch 25/100: train_mse=0.291284 val_mse=0.450505 seconds=4.272
+Epoch 26/100: train_mse=0.284926 val_mse=0.455206 seconds=4.284
+Epoch 26/100: train_mse=0.284926 val_mse=0.455206 seconds=4.284
+Epoch 27/100: train_mse=0.276095 val_mse=0.485971 seconds=4.231
+Epoch 27/100: train_mse=0.276095 val_mse=0.485971 seconds=4.231
+Epoch 28/100: train_mse=0.263974 val_mse=0.461249 seconds=4.299
+Epoch 28/100: train_mse=0.263974 val_mse=0.461249 seconds=4.299
+Epoch 29/100: train_mse=0.260390 val_mse=0.467167 seconds=4.280
+Epoch 29/100: train_mse=0.260390 val_mse=0.467167 seconds=4.280
+Epoch 30/100: train_mse=0.252902 val_mse=0.508443 seconds=4.283
+Epoch 30/100: train_mse=0.252902 val_mse=0.508443 seconds=4.283
+Epoch 31/100: train_mse=0.248742 val_mse=0.480818 seconds=4.321
+Epoch 31/100: train_mse=0.248742 val_mse=0.480818 seconds=4.321
+Epoch 32/100: train_mse=0.242542 val_mse=0.453115 seconds=4.265
+Epoch 32/100: train_mse=0.242542 val_mse=0.453115 seconds=4.265
+Epoch 33/100: train_mse=0.238204 val_mse=0.455285 seconds=4.285
+Epoch 33/100: train_mse=0.238204 val_mse=0.455285 seconds=4.285
+Epoch 34/100: train_mse=0.235088 val_mse=0.455323 seconds=4.263
+Epoch 34/100: train_mse=0.235088 val_mse=0.455323 seconds=4.263
+Epoch 35/100: train_mse=0.224759 val_mse=0.438705 seconds=4.269
+Epoch 35/100: train_mse=0.224759 val_mse=0.438705 seconds=4.269
+Epoch 36/100: train_mse=0.223172 val_mse=0.448181 seconds=4.243
+Epoch 36/100: train_mse=0.223172 val_mse=0.448181 seconds=4.243
+Epoch 37/100: train_mse=0.215357 val_mse=0.426858 seconds=4.239
+Epoch 37/100: train_mse=0.215357 val_mse=0.426858 seconds=4.239
+Epoch 38/100: train_mse=0.208549 val_mse=0.439412 seconds=4.284
+Epoch 38/100: train_mse=0.208549 val_mse=0.439412 seconds=4.284
+Epoch 39/100: train_mse=0.203527 val_mse=0.429289 seconds=4.254
+Epoch 39/100: train_mse=0.203527 val_mse=0.429289 seconds=4.254
+Epoch 40/100: train_mse=0.200754 val_mse=0.434404 seconds=4.316
+Epoch 40/100: train_mse=0.200754 val_mse=0.434404 seconds=4.316
+Epoch 41/100: train_mse=0.196953 val_mse=0.438502 seconds=4.251
+Epoch 41/100: train_mse=0.196953 val_mse=0.438502 seconds=4.251
+Epoch 42/100: train_mse=0.191544 val_mse=0.425209 seconds=4.275
+Epoch 42/100: train_mse=0.191544 val_mse=0.425209 seconds=4.275
+Epoch 43/100: train_mse=0.187160 val_mse=0.424122 seconds=4.275
+Epoch 43/100: train_mse=0.187160 val_mse=0.424122 seconds=4.275
+Epoch 44/100: train_mse=0.184483 val_mse=0.490470 seconds=4.252
+Epoch 44/100: train_mse=0.184483 val_mse=0.490470 seconds=4.252
+Epoch 45/100: train_mse=0.178679 val_mse=0.437827 seconds=4.323
+Epoch 45/100: train_mse=0.178679 val_mse=0.437827 seconds=4.323
+Epoch 46/100: train_mse=0.169516 val_mse=0.452025 seconds=4.302
+Epoch 46/100: train_mse=0.169516 val_mse=0.452025 seconds=4.302
+Epoch 47/100: train_mse=0.169463 val_mse=0.414849 seconds=4.343
+Epoch 47/100: train_mse=0.169463 val_mse=0.414849 seconds=4.343
+Epoch 48/100: train_mse=0.167022 val_mse=0.435674 seconds=4.256
+Epoch 48/100: train_mse=0.167022 val_mse=0.435674 seconds=4.256
+Epoch 49/100: train_mse=0.162852 val_mse=0.422414 seconds=4.254
+Epoch 49/100: train_mse=0.162852 val_mse=0.422414 seconds=4.254
+Epoch 50/100: train_mse=0.153429 val_mse=0.423756 seconds=4.228
+Epoch 50/100: train_mse=0.153429 val_mse=0.423756 seconds=4.228
+Epoch 51/100: train_mse=0.159409 val_mse=0.443089 seconds=4.250
+Epoch 51/100: train_mse=0.159409 val_mse=0.443089 seconds=4.250
+Epoch 52/100: train_mse=0.145549 val_mse=0.423527 seconds=4.296
+Epoch 52/100: train_mse=0.145549 val_mse=0.423527 seconds=4.296
+Epoch 53/100: train_mse=0.141954 val_mse=0.430883 seconds=4.270
+Epoch 53/100: train_mse=0.141954 val_mse=0.430883 seconds=4.270
+Epoch 54/100: train_mse=0.144980 val_mse=0.422246 seconds=4.289
+Epoch 54/100: train_mse=0.144980 val_mse=0.422246 seconds=4.289
+Epoch 55/100: train_mse=0.135532 val_mse=0.410613 seconds=4.269
+Epoch 55/100: train_mse=0.135532 val_mse=0.410613 seconds=4.269
+Epoch 56/100: train_mse=0.134558 val_mse=0.491324 seconds=4.272
+Epoch 56/100: train_mse=0.134558 val_mse=0.491324 seconds=4.272
+Epoch 57/100: train_mse=0.130217 val_mse=0.404494 seconds=4.339
+Epoch 57/100: train_mse=0.130217 val_mse=0.404494 seconds=4.339
+Epoch 58/100: train_mse=0.120527 val_mse=0.413642 seconds=4.286
+Epoch 58/100: train_mse=0.120527 val_mse=0.413642 seconds=4.286
+Epoch 59/100: train_mse=0.121996 val_mse=0.428940 seconds=4.265
+Epoch 59/100: train_mse=0.121996 val_mse=0.428940 seconds=4.265
+Epoch 60/100: train_mse=0.117126 val_mse=0.417555 seconds=4.223
+Epoch 60/100: train_mse=0.117126 val_mse=0.417555 seconds=4.223
+Epoch 61/100: train_mse=0.116625 val_mse=0.401858 seconds=4.299
+Epoch 61/100: train_mse=0.116625 val_mse=0.401858 seconds=4.299
+Epoch 62/100: train_mse=0.112875 val_mse=0.407221 seconds=4.235
+Epoch 62/100: train_mse=0.112875 val_mse=0.407221 seconds=4.235
+Epoch 63/100: train_mse=0.110952 val_mse=0.419559 seconds=4.297
+Epoch 63/100: train_mse=0.110952 val_mse=0.419559 seconds=4.297
+Epoch 64/100: train_mse=0.108575 val_mse=0.418353 seconds=4.216
+Epoch 64/100: train_mse=0.108575 val_mse=0.418353 seconds=4.216
+Epoch 65/100: train_mse=0.104080 val_mse=0.407660 seconds=4.238
+Epoch 65/100: train_mse=0.104080 val_mse=0.407660 seconds=4.238
+Epoch 66/100: train_mse=0.103042 val_mse=0.430901 seconds=4.293
+Epoch 66/100: train_mse=0.103042 val_mse=0.430901 seconds=4.293
+Epoch 67/100: train_mse=0.105117 val_mse=0.408830 seconds=4.273
+Epoch 67/100: train_mse=0.105117 val_mse=0.408830 seconds=4.273
+Epoch 68/100: train_mse=0.093270 val_mse=0.405124 seconds=4.303
+Epoch 68/100: train_mse=0.093270 val_mse=0.405124 seconds=4.303
+Epoch 69/100: train_mse=0.094137 val_mse=0.422124 seconds=4.227
+Epoch 69/100: train_mse=0.094137 val_mse=0.422124 seconds=4.227
+Epoch 70/100: train_mse=0.092326 val_mse=0.423775 seconds=4.273
+Epoch 70/100: train_mse=0.092326 val_mse=0.423775 seconds=4.273
+Epoch 71/100: train_mse=0.088812 val_mse=0.426934 seconds=4.226
+Epoch 71/100: train_mse=0.088812 val_mse=0.426934 seconds=4.226
+Epoch 72/100: train_mse=0.086689 val_mse=0.410251 seconds=4.275
+Epoch 72/100: train_mse=0.086689 val_mse=0.410251 seconds=4.275
+Epoch 73/100: train_mse=0.085094 val_mse=0.422163 seconds=4.261
+Epoch 73/100: train_mse=0.085094 val_mse=0.422163 seconds=4.261
+Epoch 74/100: train_mse=0.083469 val_mse=0.431801 seconds=4.273
+Epoch 74/100: train_mse=0.083469 val_mse=0.431801 seconds=4.273
+Epoch 75/100: train_mse=0.080328 val_mse=0.411173 seconds=4.293
+Epoch 75/100: train_mse=0.080328 val_mse=0.411173 seconds=4.293
+Epoch 76/100: train_mse=0.080189 val_mse=0.405690 seconds=4.241
+Epoch 76/100: train_mse=0.080189 val_mse=0.405690 seconds=4.241
+Epoch 77/100: train_mse=0.080088 val_mse=0.403602 seconds=4.278
+Epoch 77/100: train_mse=0.080088 val_mse=0.403602 seconds=4.278
+Epoch 78/100: train_mse=0.077055 val_mse=0.425961 seconds=4.240
+Epoch 78/100: train_mse=0.077055 val_mse=0.425961 seconds=4.240
+Epoch 79/100: train_mse=0.076765 val_mse=0.421423 seconds=4.284
+Epoch 79/100: train_mse=0.076765 val_mse=0.421423 seconds=4.284
+Epoch 80/100: train_mse=0.073539 val_mse=0.396778 seconds=4.266
+Epoch 80/100: train_mse=0.073539 val_mse=0.396778 seconds=4.266
+Epoch 81/100: train_mse=0.076839 val_mse=0.398959 seconds=4.263
+Epoch 81/100: train_mse=0.076839 val_mse=0.398959 seconds=4.263
+Epoch 82/100: train_mse=0.071750 val_mse=0.410697 seconds=4.281
+Epoch 82/100: train_mse=0.071750 val_mse=0.410697 seconds=4.281
+Epoch 83/100: train_mse=0.069737 val_mse=0.394223 seconds=4.277
+Epoch 83/100: train_mse=0.069737 val_mse=0.394223 seconds=4.277
+Epoch 84/100: train_mse=0.069591 val_mse=0.425083 seconds=4.284
+Epoch 84/100: train_mse=0.069591 val_mse=0.425083 seconds=4.284
+Epoch 85/100: train_mse=0.067563 val_mse=0.432851 seconds=4.267
+Epoch 85/100: train_mse=0.067563 val_mse=0.432851 seconds=4.267
+Epoch 86/100: train_mse=0.068146 val_mse=0.394094 seconds=4.329
+Epoch 86/100: train_mse=0.068146 val_mse=0.394094 seconds=4.329
+Epoch 87/100: train_mse=0.064813 val_mse=0.414780 seconds=4.284
+Epoch 87/100: train_mse=0.064813 val_mse=0.414780 seconds=4.284
+Epoch 88/100: train_mse=0.068005 val_mse=0.408528 seconds=4.310
+Epoch 88/100: train_mse=0.068005 val_mse=0.408528 seconds=4.310
+Epoch 89/100: train_mse=0.067752 val_mse=0.415109 seconds=4.294
+Epoch 89/100: train_mse=0.067752 val_mse=0.415109 seconds=4.294
+Epoch 90/100: train_mse=0.071394 val_mse=0.412758 seconds=4.304
+Epoch 90/100: train_mse=0.071394 val_mse=0.412758 seconds=4.304
+Epoch 91/100: train_mse=0.068745 val_mse=0.428521 seconds=4.298
+Epoch 91/100: train_mse=0.068745 val_mse=0.428521 seconds=4.298
+Epoch 92/100: train_mse=0.061631 val_mse=0.426828 seconds=4.270
+Epoch 92/100: train_mse=0.061631 val_mse=0.426828 seconds=4.270
+Epoch 93/100: train_mse=0.060284 val_mse=0.403480 seconds=4.288
+Epoch 93/100: train_mse=0.060284 val_mse=0.403480 seconds=4.288
+Epoch 94/100: train_mse=0.057053 val_mse=0.415099 seconds=4.262
+Epoch 94/100: train_mse=0.057053 val_mse=0.415099 seconds=4.262
+Epoch 95/100: train_mse=0.058003 val_mse=0.434039 seconds=4.284
+Epoch 95/100: train_mse=0.058003 val_mse=0.434039 seconds=4.284
+Epoch 96/100: train_mse=0.056406 val_mse=0.411186 seconds=4.268
+Epoch 96/100: train_mse=0.056406 val_mse=0.411186 seconds=4.268
+Epoch 97/100: train_mse=0.056632 val_mse=0.414751 seconds=4.373
+Epoch 97/100: train_mse=0.056632 val_mse=0.414751 seconds=4.373
+Epoch 98/100: train_mse=0.054564 val_mse=0.416365 seconds=4.328
+Epoch 98/100: train_mse=0.054564 val_mse=0.416365 seconds=4.328
+Epoch 99/100: train_mse=0.057136 val_mse=0.413153 seconds=4.277
+Epoch 99/100: train_mse=0.057136 val_mse=0.413153 seconds=4.277
+Epoch 100/100: train_mse=0.055822 val_mse=0.414139 seconds=4.322
+Epoch 100/100: train_mse=0.055822 val_mse=0.414139 seconds=4.322
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4002
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4002,
+  "smoke": false,
+  "best_epoch": 86,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.3940938255785358,
+      "ci": 0.7357454905581332
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.31049540105992185,
+      "ci": 0.765007409700759
+    }
+  },
+  "total_seconds": 431.10037752999847
+}
+
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4002
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4002,
+  "smoke": false,
+  "best_epoch": 86,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.3940938255785358,
+      "ci": 0.7357454905581332
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.31049540105992185,
+      "ci": 0.765007409700759
+    }
+  },
+  "total_seconds": 431.10037752999847
+}
+
+----- rc=0 wall=7.3 min (4.38 s/epoch) -----
+
+===== hybrid split_cold_target seed4003 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=0.321374 val_mse=0.383326 seconds=5.027
+Epoch 1/100: train_mse=0.321374 val_mse=0.383326 seconds=5.027
+Epoch 2/100: train_mse=0.296450 val_mse=0.396602 seconds=4.271
+Epoch 2/100: train_mse=0.296450 val_mse=0.396602 seconds=4.271
+Epoch 3/100: train_mse=0.284919 val_mse=0.382569 seconds=4.311
+Epoch 3/100: train_mse=0.284919 val_mse=0.382569 seconds=4.311
+Epoch 4/100: train_mse=0.273566 val_mse=0.375843 seconds=4.294
+Epoch 4/100: train_mse=0.273566 val_mse=0.375843 seconds=4.294
+Epoch 5/100: train_mse=0.264456 val_mse=0.388879 seconds=4.276
+Epoch 5/100: train_mse=0.264456 val_mse=0.388879 seconds=4.276
+Epoch 6/100: train_mse=0.258304 val_mse=0.386624 seconds=4.330
+Epoch 6/100: train_mse=0.258304 val_mse=0.386624 seconds=4.330
+Epoch 7/100: train_mse=0.250397 val_mse=0.414024 seconds=4.290
+Epoch 7/100: train_mse=0.250397 val_mse=0.414024 seconds=4.290
+Epoch 8/100: train_mse=0.244520 val_mse=0.390578 seconds=4.314
+Epoch 8/100: train_mse=0.244520 val_mse=0.390578 seconds=4.314
+Epoch 9/100: train_mse=0.238189 val_mse=0.405244 seconds=4.297
+Epoch 9/100: train_mse=0.238189 val_mse=0.405244 seconds=4.297
+Epoch 10/100: train_mse=0.230073 val_mse=0.404679 seconds=4.444
+Epoch 10/100: train_mse=0.230073 val_mse=0.404679 seconds=4.444
+Epoch 11/100: train_mse=0.223279 val_mse=0.408625 seconds=4.310
+Epoch 11/100: train_mse=0.223279 val_mse=0.408625 seconds=4.310
+Epoch 12/100: train_mse=0.217352 val_mse=0.440571 seconds=4.344
+Epoch 12/100: train_mse=0.217352 val_mse=0.440571 seconds=4.344
+Epoch 13/100: train_mse=0.209757 val_mse=0.407719 seconds=4.277
+Epoch 13/100: train_mse=0.209757 val_mse=0.407719 seconds=4.277
+Epoch 14/100: train_mse=0.202215 val_mse=0.422908 seconds=4.285
+Epoch 14/100: train_mse=0.202215 val_mse=0.422908 seconds=4.285
+Epoch 15/100: train_mse=0.194650 val_mse=0.407304 seconds=4.314
+Epoch 15/100: train_mse=0.194650 val_mse=0.407304 seconds=4.314
+Epoch 16/100: train_mse=0.188275 val_mse=0.424755 seconds=4.303
+Epoch 16/100: train_mse=0.188275 val_mse=0.424755 seconds=4.303
+Epoch 17/100: train_mse=0.183586 val_mse=0.414641 seconds=4.317
+Epoch 17/100: train_mse=0.183586 val_mse=0.414641 seconds=4.317
+Epoch 18/100: train_mse=0.172967 val_mse=0.428742 seconds=4.247
+Epoch 18/100: train_mse=0.172967 val_mse=0.428742 seconds=4.247
+Epoch 19/100: train_mse=0.167048 val_mse=0.410302 seconds=4.309
+Epoch 19/100: train_mse=0.167048 val_mse=0.410302 seconds=4.309
+Epoch 20/100: train_mse=0.161269 val_mse=0.438940 seconds=4.389
+Epoch 20/100: train_mse=0.161269 val_mse=0.438940 seconds=4.389
+Epoch 21/100: train_mse=0.155289 val_mse=0.422967 seconds=4.305
+Epoch 21/100: train_mse=0.155289 val_mse=0.422967 seconds=4.305
+Epoch 22/100: train_mse=0.148910 val_mse=0.451429 seconds=4.294
+Epoch 22/100: train_mse=0.148910 val_mse=0.451429 seconds=4.294
+Epoch 23/100: train_mse=0.144641 val_mse=0.446502 seconds=4.299
+Epoch 23/100: train_mse=0.144641 val_mse=0.446502 seconds=4.299
+Epoch 24/100: train_mse=0.135548 val_mse=0.441555 seconds=4.308
+Epoch 24/100: train_mse=0.135548 val_mse=0.441555 seconds=4.308
+Epoch 25/100: train_mse=0.132638 val_mse=0.453340 seconds=4.259
+Epoch 25/100: train_mse=0.132638 val_mse=0.453340 seconds=4.259
+Epoch 26/100: train_mse=0.124818 val_mse=0.447199 seconds=4.307
+Epoch 26/100: train_mse=0.124818 val_mse=0.447199 seconds=4.307
+Epoch 27/100: train_mse=0.119481 val_mse=0.468845 seconds=4.326
+Epoch 27/100: train_mse=0.119481 val_mse=0.468845 seconds=4.326
+Epoch 28/100: train_mse=0.116295 val_mse=0.464598 seconds=4.272
+Epoch 28/100: train_mse=0.116295 val_mse=0.464598 seconds=4.272
+Epoch 29/100: train_mse=0.112067 val_mse=0.477211 seconds=4.307
+Epoch 29/100: train_mse=0.112067 val_mse=0.477211 seconds=4.307
+Epoch 30/100: train_mse=0.108551 val_mse=0.462142 seconds=4.229
+Epoch 30/100: train_mse=0.108551 val_mse=0.462142 seconds=4.229
+Epoch 31/100: train_mse=0.102976 val_mse=0.460502 seconds=4.305
+Epoch 31/100: train_mse=0.102976 val_mse=0.460502 seconds=4.305
+Epoch 32/100: train_mse=0.102218 val_mse=0.446343 seconds=4.292
+Epoch 32/100: train_mse=0.102218 val_mse=0.446343 seconds=4.292
+Epoch 33/100: train_mse=0.097804 val_mse=0.480207 seconds=4.311
+Epoch 33/100: train_mse=0.097804 val_mse=0.480207 seconds=4.311
+Epoch 34/100: train_mse=0.092390 val_mse=0.448216 seconds=4.288
+Epoch 34/100: train_mse=0.092390 val_mse=0.448216 seconds=4.288
+Epoch 35/100: train_mse=0.091435 val_mse=0.465282 seconds=4.285
+Epoch 35/100: train_mse=0.091435 val_mse=0.465282 seconds=4.285
+Epoch 36/100: train_mse=0.088747 val_mse=0.471259 seconds=4.282
+Epoch 36/100: train_mse=0.088747 val_mse=0.471259 seconds=4.282
+Epoch 37/100: train_mse=0.087085 val_mse=0.481411 seconds=4.272
+Epoch 37/100: train_mse=0.087085 val_mse=0.481411 seconds=4.272
+Epoch 38/100: train_mse=0.083593 val_mse=0.476974 seconds=4.295
+Epoch 38/100: train_mse=0.083593 val_mse=0.476974 seconds=4.295
+Epoch 39/100: train_mse=0.084015 val_mse=0.468823 seconds=4.278
+Epoch 39/100: train_mse=0.084015 val_mse=0.468823 seconds=4.278
+Epoch 40/100: train_mse=0.085230 val_mse=0.457710 seconds=4.298
+Epoch 40/100: train_mse=0.085230 val_mse=0.457710 seconds=4.298
+Epoch 41/100: train_mse=0.081260 val_mse=0.471422 seconds=4.284
+Epoch 41/100: train_mse=0.081260 val_mse=0.471422 seconds=4.284
+Epoch 42/100: train_mse=0.077867 val_mse=0.497762 seconds=4.277
+Epoch 42/100: train_mse=0.077867 val_mse=0.497762 seconds=4.277
+Epoch 43/100: train_mse=0.075212 val_mse=0.470283 seconds=4.290
+Epoch 43/100: train_mse=0.075212 val_mse=0.470283 seconds=4.290
+Epoch 44/100: train_mse=0.072073 val_mse=0.477689 seconds=4.252
+Epoch 44/100: train_mse=0.072073 val_mse=0.477689 seconds=4.252
+Epoch 45/100: train_mse=0.069769 val_mse=0.470980 seconds=4.277
+Epoch 45/100: train_mse=0.069769 val_mse=0.470980 seconds=4.277
+Epoch 46/100: train_mse=0.065854 val_mse=0.482724 seconds=4.252
+Epoch 46/100: train_mse=0.065854 val_mse=0.482724 seconds=4.252
+Epoch 47/100: train_mse=0.066812 val_mse=0.462082 seconds=4.295
+Epoch 47/100: train_mse=0.066812 val_mse=0.462082 seconds=4.295
+Epoch 48/100: train_mse=0.065933 val_mse=0.471248 seconds=4.261
+Epoch 48/100: train_mse=0.065933 val_mse=0.471248 seconds=4.261
+Epoch 49/100: train_mse=0.063510 val_mse=0.471844 seconds=4.331
+Epoch 49/100: train_mse=0.063510 val_mse=0.471844 seconds=4.331
+Epoch 50/100: train_mse=0.065541 val_mse=0.477907 seconds=4.261
+Epoch 50/100: train_mse=0.065541 val_mse=0.477907 seconds=4.261
+Epoch 51/100: train_mse=0.065010 val_mse=0.465934 seconds=4.269
+Epoch 51/100: train_mse=0.065010 val_mse=0.465934 seconds=4.269
+Epoch 52/100: train_mse=0.062478 val_mse=0.473679 seconds=4.306
+Epoch 52/100: train_mse=0.062478 val_mse=0.473679 seconds=4.306
+Epoch 53/100: train_mse=0.058712 val_mse=0.489132 seconds=4.276
+Epoch 53/100: train_mse=0.058712 val_mse=0.489132 seconds=4.276
+Epoch 54/100: train_mse=0.060709 val_mse=0.475214 seconds=4.310
+Epoch 54/100: train_mse=0.060709 val_mse=0.475214 seconds=4.310
+Epoch 55/100: train_mse=0.056579 val_mse=0.480490 seconds=4.280
+Epoch 55/100: train_mse=0.056579 val_mse=0.480490 seconds=4.280
+Epoch 56/100: train_mse=0.056427 val_mse=0.482716 seconds=4.289
+Epoch 56/100: train_mse=0.056427 val_mse=0.482716 seconds=4.289
+Epoch 57/100: train_mse=0.057269 val_mse=0.478849 seconds=4.294
+Epoch 57/100: train_mse=0.057269 val_mse=0.478849 seconds=4.294
+Epoch 58/100: train_mse=0.056939 val_mse=0.491071 seconds=4.279
+Epoch 58/100: train_mse=0.056939 val_mse=0.491071 seconds=4.279
+Epoch 59/100: train_mse=0.053830 val_mse=0.472525 seconds=4.298
+Epoch 59/100: train_mse=0.053830 val_mse=0.472525 seconds=4.298
+Epoch 60/100: train_mse=0.051090 val_mse=0.479580 seconds=4.278
+Epoch 60/100: train_mse=0.051090 val_mse=0.479580 seconds=4.278
+Epoch 61/100: train_mse=0.051836 val_mse=0.494951 seconds=4.291
+Epoch 61/100: train_mse=0.051836 val_mse=0.494951 seconds=4.291
+Epoch 62/100: train_mse=0.051556 val_mse=0.478862 seconds=4.238
+Epoch 62/100: train_mse=0.051556 val_mse=0.478862 seconds=4.238
+Epoch 63/100: train_mse=0.051081 val_mse=0.491116 seconds=4.313
+Epoch 63/100: train_mse=0.051081 val_mse=0.491116 seconds=4.313
+Epoch 64/100: train_mse=0.050617 val_mse=0.476255 seconds=4.273
+Epoch 64/100: train_mse=0.050617 val_mse=0.476255 seconds=4.273
+Epoch 65/100: train_mse=0.050729 val_mse=0.483804 seconds=4.287
+Epoch 65/100: train_mse=0.050729 val_mse=0.483804 seconds=4.287
+Epoch 66/100: train_mse=0.048013 val_mse=0.492319 seconds=4.289
+Epoch 66/100: train_mse=0.048013 val_mse=0.492319 seconds=4.289
+Epoch 67/100: train_mse=0.050954 val_mse=0.497721 seconds=4.260
+Epoch 67/100: train_mse=0.050954 val_mse=0.497721 seconds=4.260
+Epoch 68/100: train_mse=0.046850 val_mse=0.466710 seconds=4.283
+Epoch 68/100: train_mse=0.046850 val_mse=0.466710 seconds=4.283
+Epoch 69/100: train_mse=0.046766 val_mse=0.492153 seconds=4.247
+Epoch 69/100: train_mse=0.046766 val_mse=0.492153 seconds=4.247
+Epoch 70/100: train_mse=0.046813 val_mse=0.484955 seconds=4.273
+Epoch 70/100: train_mse=0.046813 val_mse=0.484955 seconds=4.273
+Epoch 71/100: train_mse=0.045617 val_mse=0.484084 seconds=4.267
+Epoch 71/100: train_mse=0.045617 val_mse=0.484084 seconds=4.267
+Epoch 72/100: train_mse=0.059729 val_mse=0.477100 seconds=4.256
+Epoch 72/100: train_mse=0.059729 val_mse=0.477100 seconds=4.256
+Epoch 73/100: train_mse=0.045335 val_mse=0.481014 seconds=4.266
+Epoch 73/100: train_mse=0.045335 val_mse=0.481014 seconds=4.266
+Epoch 74/100: train_mse=0.042800 val_mse=0.475291 seconds=4.244
+Epoch 74/100: train_mse=0.042800 val_mse=0.475291 seconds=4.244
+Epoch 75/100: train_mse=0.042037 val_mse=0.478101 seconds=4.274
+Epoch 75/100: train_mse=0.042037 val_mse=0.478101 seconds=4.274
+Epoch 76/100: train_mse=0.041371 val_mse=0.480291 seconds=4.247
+Epoch 76/100: train_mse=0.041371 val_mse=0.480291 seconds=4.247
+Epoch 77/100: train_mse=0.041640 val_mse=0.500448 seconds=4.285
+Epoch 77/100: train_mse=0.041640 val_mse=0.500448 seconds=4.285
+Epoch 78/100: train_mse=0.040332 val_mse=0.479396 seconds=4.286
+Epoch 78/100: train_mse=0.040332 val_mse=0.479396 seconds=4.286
+Epoch 79/100: train_mse=0.041015 val_mse=0.473145 seconds=4.242
+Epoch 79/100: train_mse=0.041015 val_mse=0.473145 seconds=4.242
+Epoch 80/100: train_mse=0.040988 val_mse=0.497452 seconds=4.326
+Epoch 80/100: train_mse=0.040988 val_mse=0.497452 seconds=4.326
+Epoch 81/100: train_mse=0.041376 val_mse=0.477859 seconds=4.278
+Epoch 81/100: train_mse=0.041376 val_mse=0.477859 seconds=4.278
+Epoch 82/100: train_mse=0.040606 val_mse=0.486165 seconds=4.282
+Epoch 82/100: train_mse=0.040606 val_mse=0.486165 seconds=4.282
+Epoch 83/100: train_mse=0.042390 val_mse=0.504802 seconds=4.251
+Epoch 83/100: train_mse=0.042390 val_mse=0.504802 seconds=4.251
+Epoch 84/100: train_mse=0.041732 val_mse=0.478209 seconds=4.284
+Epoch 84/100: train_mse=0.041732 val_mse=0.478209 seconds=4.284
+Epoch 85/100: train_mse=0.040455 val_mse=0.505465 seconds=4.282
+Epoch 85/100: train_mse=0.040455 val_mse=0.505465 seconds=4.282
+Epoch 86/100: train_mse=0.041422 val_mse=0.485338 seconds=4.259
+Epoch 86/100: train_mse=0.041422 val_mse=0.485338 seconds=4.259
+Epoch 87/100: train_mse=0.039008 val_mse=0.481595 seconds=4.357
+Epoch 87/100: train_mse=0.039008 val_mse=0.481595 seconds=4.357
+Epoch 88/100: train_mse=0.037243 val_mse=0.473980 seconds=4.310
+Epoch 88/100: train_mse=0.037243 val_mse=0.473980 seconds=4.310
+Epoch 89/100: train_mse=0.037127 val_mse=0.482195 seconds=4.323
+Epoch 89/100: train_mse=0.037127 val_mse=0.482195 seconds=4.323
+Epoch 90/100: train_mse=0.036529 val_mse=0.496798 seconds=4.300
+Epoch 90/100: train_mse=0.036529 val_mse=0.496798 seconds=4.300
+Epoch 91/100: train_mse=0.038558 val_mse=0.483151 seconds=4.304
+Epoch 91/100: train_mse=0.038558 val_mse=0.483151 seconds=4.304
+Epoch 92/100: train_mse=0.039187 val_mse=0.480796 seconds=4.289
+Epoch 92/100: train_mse=0.039187 val_mse=0.480796 seconds=4.289
+Epoch 93/100: train_mse=0.037007 val_mse=0.472272 seconds=4.300
+Epoch 93/100: train_mse=0.037007 val_mse=0.472272 seconds=4.300
+Epoch 94/100: train_mse=0.036332 val_mse=0.489183 seconds=4.278
+Epoch 94/100: train_mse=0.036332 val_mse=0.489183 seconds=4.278
+Epoch 95/100: train_mse=0.036250 val_mse=0.484086 seconds=4.275
+Epoch 95/100: train_mse=0.036250 val_mse=0.484086 seconds=4.275
+Epoch 96/100: train_mse=0.036966 val_mse=0.486463 seconds=4.326
+Epoch 96/100: train_mse=0.036966 val_mse=0.486463 seconds=4.326
+Epoch 97/100: train_mse=0.036059 val_mse=0.485128 seconds=4.274
+Epoch 97/100: train_mse=0.036059 val_mse=0.485128 seconds=4.274
+Epoch 98/100: train_mse=0.034676 val_mse=0.492224 seconds=4.301
+Epoch 98/100: train_mse=0.034676 val_mse=0.492224 seconds=4.301
+Epoch 99/100: train_mse=0.035532 val_mse=0.477982 seconds=4.297
+Epoch 99/100: train_mse=0.035532 val_mse=0.477982 seconds=4.297
+Epoch 100/100: train_mse=0.033456 val_mse=0.480163 seconds=4.288
+Epoch 100/100: train_mse=0.033456 val_mse=0.480163 seconds=4.288
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4003
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4003,
+  "smoke": false,
+  "best_epoch": 4,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.37584318244809345,
+      "ci": 0.7556107450781124
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.28868458798369573,
+      "ci": 0.7866967821245885
+    }
+  },
+  "total_seconds": 432.0197975899978
+}
+
+Saved /kaggle/working/outputs/kmer-residual-esm/kiba/split_cold_target/seed4003
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4003,
+  "smoke": false,
+  "best_epoch": 4,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.37584318244809345,
+      "ci": 0.7556107450781124
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.28868458798369573,
+      "ci": 0.7866967821245885
+    }
+  },
+  "total_seconds": 432.0197975899978
+}
+
+----- rc=0 wall=7.3 min (4.39 s/epoch) -----
+
+===== control split_cold_target seed4003 (100 epochs, no early stop) =====
+Device: cuda (Tesla T4)
+Device: cuda (Tesla T4)
+No last.pt found; starting at epoch 1.
+No last.pt found; starting at epoch 1.
+Epoch 1/100: train_mse=4.278870 val_mse=0.698524 seconds=5.013
+Epoch 1/100: train_mse=4.278870 val_mse=0.698524 seconds=5.013
+Epoch 2/100: train_mse=0.599307 val_mse=0.656840 seconds=4.307
+Epoch 2/100: train_mse=0.599307 val_mse=0.656840 seconds=4.307
+Epoch 3/100: train_mse=0.553854 val_mse=0.719456 seconds=4.388
+Epoch 3/100: train_mse=0.553854 val_mse=0.719456 seconds=4.388
+Epoch 4/100: train_mse=0.542626 val_mse=0.577996 seconds=4.359
+Epoch 4/100: train_mse=0.542626 val_mse=0.577996 seconds=4.359
+Epoch 5/100: train_mse=0.513079 val_mse=0.780033 seconds=4.366
+Epoch 5/100: train_mse=0.513079 val_mse=0.780033 seconds=4.366
+Epoch 6/100: train_mse=0.513419 val_mse=0.764935 seconds=4.393
+Epoch 6/100: train_mse=0.513419 val_mse=0.764935 seconds=4.393
+Epoch 7/100: train_mse=0.498880 val_mse=0.543456 seconds=4.390
+Epoch 7/100: train_mse=0.498880 val_mse=0.543456 seconds=4.390
+Epoch 8/100: train_mse=0.504101 val_mse=0.566308 seconds=4.391
+Epoch 8/100: train_mse=0.504101 val_mse=0.566308 seconds=4.391
+Epoch 9/100: train_mse=0.479344 val_mse=0.594550 seconds=4.357
+Epoch 9/100: train_mse=0.479344 val_mse=0.594550 seconds=4.357
+Epoch 10/100: train_mse=0.461878 val_mse=0.646041 seconds=4.358
+Epoch 10/100: train_mse=0.461878 val_mse=0.646041 seconds=4.358
+Epoch 11/100: train_mse=0.460078 val_mse=0.737652 seconds=4.327
+Epoch 11/100: train_mse=0.460078 val_mse=0.737652 seconds=4.327
+Epoch 12/100: train_mse=0.442556 val_mse=0.686814 seconds=4.391
+Epoch 12/100: train_mse=0.442556 val_mse=0.686814 seconds=4.391
+Epoch 13/100: train_mse=0.439966 val_mse=0.638209 seconds=4.315
+Epoch 13/100: train_mse=0.439966 val_mse=0.638209 seconds=4.315
+Epoch 14/100: train_mse=0.419606 val_mse=0.504844 seconds=4.359
+Epoch 14/100: train_mse=0.419606 val_mse=0.504844 seconds=4.359
+Epoch 15/100: train_mse=0.418637 val_mse=0.526224 seconds=4.354
+Epoch 15/100: train_mse=0.418637 val_mse=0.526224 seconds=4.354
+Epoch 16/100: train_mse=0.400288 val_mse=0.494864 seconds=4.373
+Epoch 16/100: train_mse=0.400288 val_mse=0.494864 seconds=4.373
+Epoch 17/100: train_mse=0.397770 val_mse=0.491743 seconds=4.405
+Epoch 17/100: train_mse=0.397770 val_mse=0.491743 seconds=4.405
+Epoch 18/100: train_mse=0.389165 val_mse=0.502027 seconds=4.356
+Epoch 18/100: train_mse=0.389165 val_mse=0.502027 seconds=4.356
+Epoch 19/100: train_mse=0.364278 val_mse=0.554089 seconds=4.370
+Epoch 19/100: train_mse=0.364278 val_mse=0.554089 seconds=4.370
+Epoch 20/100: train_mse=0.361402 val_mse=0.493331 seconds=4.307
+Epoch 20/100: train_mse=0.361402 val_mse=0.493331 seconds=4.307
+Epoch 21/100: train_mse=0.350597 val_mse=0.652913 seconds=4.353
+Epoch 21/100: train_mse=0.350597 val_mse=0.652913 seconds=4.353
+Epoch 22/100: train_mse=0.364969 val_mse=0.647517 seconds=4.373
+Epoch 22/100: train_mse=0.364969 val_mse=0.647517 seconds=4.373
+Epoch 23/100: train_mse=0.336217 val_mse=0.455592 seconds=4.339
+Epoch 23/100: train_mse=0.336217 val_mse=0.455592 seconds=4.339
+Epoch 24/100: train_mse=0.311415 val_mse=0.477912 seconds=4.363
+Epoch 24/100: train_mse=0.311415 val_mse=0.477912 seconds=4.363
+Epoch 25/100: train_mse=0.317559 val_mse=0.460818 seconds=4.324
+Epoch 25/100: train_mse=0.317559 val_mse=0.460818 seconds=4.324
+Epoch 26/100: train_mse=0.304437 val_mse=0.483160 seconds=4.355
+Epoch 26/100: train_mse=0.304437 val_mse=0.483160 seconds=4.355
+Epoch 27/100: train_mse=0.292415 val_mse=0.442761 seconds=4.307
+Epoch 27/100: train_mse=0.292415 val_mse=0.442761 seconds=4.307
+Epoch 28/100: train_mse=0.276543 val_mse=0.471141 seconds=4.334
+Epoch 28/100: train_mse=0.276543 val_mse=0.471141 seconds=4.334
+Epoch 29/100: train_mse=0.269910 val_mse=0.480086 seconds=4.302
+Epoch 29/100: train_mse=0.269910 val_mse=0.480086 seconds=4.302
+Epoch 30/100: train_mse=0.263471 val_mse=0.440461 seconds=4.322
+Epoch 30/100: train_mse=0.263471 val_mse=0.440461 seconds=4.322
+Epoch 31/100: train_mse=0.256806 val_mse=0.470353 seconds=4.368
+Epoch 31/100: train_mse=0.256806 val_mse=0.470353 seconds=4.368
+Epoch 32/100: train_mse=0.251828 val_mse=0.447934 seconds=4.342
+Epoch 32/100: train_mse=0.251828 val_mse=0.447934 seconds=4.342
+Epoch 33/100: train_mse=0.250064 val_mse=0.449081 seconds=4.359
+Epoch 33/100: train_mse=0.250064 val_mse=0.449081 seconds=4.359
+Epoch 34/100: train_mse=0.240693 val_mse=0.437558 seconds=4.305
+Epoch 34/100: train_mse=0.240693 val_mse=0.437558 seconds=4.305
+Epoch 35/100: train_mse=0.235411 val_mse=0.462473 seconds=4.348
+Epoch 35/100: train_mse=0.235411 val_mse=0.462473 seconds=4.348
+Epoch 36/100: train_mse=0.228557 val_mse=0.424785 seconds=4.341
+Epoch 36/100: train_mse=0.228557 val_mse=0.424785 seconds=4.341
+Epoch 37/100: train_mse=0.223932 val_mse=0.405784 seconds=4.316
+Epoch 37/100: train_mse=0.223932 val_mse=0.405784 seconds=4.316
+Epoch 38/100: train_mse=0.214641 val_mse=0.440111 seconds=4.329
+Epoch 38/100: train_mse=0.214641 val_mse=0.440111 seconds=4.329
+Epoch 39/100: train_mse=0.211623 val_mse=0.416142 seconds=4.350
+Epoch 39/100: train_mse=0.211623 val_mse=0.416142 seconds=4.350
+Epoch 40/100: train_mse=0.210692 val_mse=0.427720 seconds=4.361
+Epoch 40/100: train_mse=0.210692 val_mse=0.427720 seconds=4.361
+Epoch 41/100: train_mse=0.198713 val_mse=0.443425 seconds=4.330
+Epoch 41/100: train_mse=0.198713 val_mse=0.443425 seconds=4.330
+Epoch 42/100: train_mse=0.190086 val_mse=0.458362 seconds=4.371
+Epoch 42/100: train_mse=0.190086 val_mse=0.458362 seconds=4.371
+Epoch 43/100: train_mse=0.197755 val_mse=0.427708 seconds=4.337
+Epoch 43/100: train_mse=0.197755 val_mse=0.427708 seconds=4.337
+Epoch 44/100: train_mse=0.184351 val_mse=0.467993 seconds=4.377
+Epoch 44/100: train_mse=0.184351 val_mse=0.467993 seconds=4.377
+Epoch 45/100: train_mse=0.180061 val_mse=0.417918 seconds=4.315
+Epoch 45/100: train_mse=0.180061 val_mse=0.417918 seconds=4.315
+Epoch 46/100: train_mse=0.173506 val_mse=0.409843 seconds=4.337
+Epoch 46/100: train_mse=0.173506 val_mse=0.409843 seconds=4.337
+Epoch 47/100: train_mse=0.170032 val_mse=0.399339 seconds=4.348
+Epoch 47/100: train_mse=0.170032 val_mse=0.399339 seconds=4.348
+Epoch 48/100: train_mse=0.161963 val_mse=0.417971 seconds=4.320
+Epoch 48/100: train_mse=0.161963 val_mse=0.417971 seconds=4.320
+Epoch 49/100: train_mse=0.163281 val_mse=0.405212 seconds=4.416
+Epoch 49/100: train_mse=0.163281 val_mse=0.405212 seconds=4.416
+Epoch 50/100: train_mse=0.159799 val_mse=0.412941 seconds=4.347
+Epoch 50/100: train_mse=0.159799 val_mse=0.412941 seconds=4.347
+Epoch 51/100: train_mse=0.151065 val_mse=0.413449 seconds=4.392
+Epoch 51/100: train_mse=0.151065 val_mse=0.413449 seconds=4.392
+Epoch 52/100: train_mse=0.157132 val_mse=0.481931 seconds=4.322
+Epoch 52/100: train_mse=0.157132 val_mse=0.481931 seconds=4.322
+Epoch 53/100: train_mse=0.147633 val_mse=0.409529 seconds=4.295
+Epoch 53/100: train_mse=0.147633 val_mse=0.409529 seconds=4.295
+Epoch 54/100: train_mse=0.138530 val_mse=0.395181 seconds=4.375
+Epoch 54/100: train_mse=0.138530 val_mse=0.395181 seconds=4.375
+Epoch 55/100: train_mse=0.133769 val_mse=0.416295 seconds=4.336
+Epoch 55/100: train_mse=0.133769 val_mse=0.416295 seconds=4.336
+Epoch 56/100: train_mse=0.135805 val_mse=0.388938 seconds=4.372
+Epoch 56/100: train_mse=0.135805 val_mse=0.388938 seconds=4.372
+Epoch 57/100: train_mse=0.129259 val_mse=0.414071 seconds=4.324
+Epoch 57/100: train_mse=0.129259 val_mse=0.414071 seconds=4.324
+Epoch 58/100: train_mse=0.125170 val_mse=0.409477 seconds=4.364
+Epoch 58/100: train_mse=0.125170 val_mse=0.409477 seconds=4.364
+Epoch 59/100: train_mse=0.119771 val_mse=0.401549 seconds=4.341
+Epoch 59/100: train_mse=0.119771 val_mse=0.401549 seconds=4.341
+Epoch 60/100: train_mse=0.115730 val_mse=0.398351 seconds=4.392
+Epoch 60/100: train_mse=0.115730 val_mse=0.398351 seconds=4.392
+Epoch 61/100: train_mse=0.108893 val_mse=0.416190 seconds=4.320
+Epoch 61/100: train_mse=0.108893 val_mse=0.416190 seconds=4.320
+Epoch 62/100: train_mse=0.107793 val_mse=0.410177 seconds=4.322
+Epoch 62/100: train_mse=0.107793 val_mse=0.410177 seconds=4.322
+Epoch 63/100: train_mse=0.108620 val_mse=0.430598 seconds=4.379
+Epoch 63/100: train_mse=0.108620 val_mse=0.430598 seconds=4.379
+Epoch 64/100: train_mse=0.104788 val_mse=0.418979 seconds=4.305
+Epoch 64/100: train_mse=0.104788 val_mse=0.418979 seconds=4.305
+Epoch 65/100: train_mse=0.101913 val_mse=0.404683 seconds=4.352
+Epoch 65/100: train_mse=0.101913 val_mse=0.404683 seconds=4.352
+Epoch 66/100: train_mse=0.098614 val_mse=0.396622 seconds=4.335
+Epoch 66/100: train_mse=0.098614 val_mse=0.396622 seconds=4.335
+Epoch 67/100: train_mse=0.097794 val_mse=0.401802 seconds=4.332
+Epoch 67/100: train_mse=0.097794 val_mse=0.401802 seconds=4.332
+Epoch 68/100: train_mse=0.095622 val_mse=0.404999 seconds=4.321
+Epoch 68/100: train_mse=0.095622 val_mse=0.404999 seconds=4.321
+Epoch 69/100: train_mse=0.093276 val_mse=0.410740 seconds=4.315
+Epoch 69/100: train_mse=0.093276 val_mse=0.410740 seconds=4.315
+Epoch 70/100: train_mse=0.092226 val_mse=0.407988 seconds=4.336
+Epoch 70/100: train_mse=0.092226 val_mse=0.407988 seconds=4.336
+Epoch 71/100: train_mse=0.092638 val_mse=0.400558 seconds=4.331
+Epoch 71/100: train_mse=0.092638 val_mse=0.400558 seconds=4.331
+Epoch 72/100: train_mse=0.087284 val_mse=0.408445 seconds=4.322
+Epoch 72/100: train_mse=0.087284 val_mse=0.408445 seconds=4.322
+Epoch 73/100: train_mse=0.084338 val_mse=0.412464 seconds=4.292
+Epoch 73/100: train_mse=0.084338 val_mse=0.412464 seconds=4.292
+Epoch 74/100: train_mse=0.082619 val_mse=0.400397 seconds=4.374
+Epoch 74/100: train_mse=0.082619 val_mse=0.400397 seconds=4.374
+Epoch 75/100: train_mse=0.084178 val_mse=0.393864 seconds=4.307
+Epoch 75/100: train_mse=0.084178 val_mse=0.393864 seconds=4.307
+Epoch 76/100: train_mse=0.080279 val_mse=0.401212 seconds=4.385
+Epoch 76/100: train_mse=0.080279 val_mse=0.401212 seconds=4.385
+Epoch 77/100: train_mse=0.082574 val_mse=0.423600 seconds=4.323
+Epoch 77/100: train_mse=0.082574 val_mse=0.423600 seconds=4.323
+Epoch 78/100: train_mse=0.076035 val_mse=0.410774 seconds=4.322
+Epoch 78/100: train_mse=0.076035 val_mse=0.410774 seconds=4.322
+Epoch 79/100: train_mse=0.075289 val_mse=0.398049 seconds=4.393
+Epoch 79/100: train_mse=0.075289 val_mse=0.398049 seconds=4.393
+Epoch 80/100: train_mse=0.075775 val_mse=0.397393 seconds=4.345
+Epoch 80/100: train_mse=0.075775 val_mse=0.397393 seconds=4.345
+Epoch 81/100: train_mse=0.078780 val_mse=0.410378 seconds=4.341
+Epoch 81/100: train_mse=0.078780 val_mse=0.410378 seconds=4.341
+Epoch 82/100: train_mse=0.072333 val_mse=0.409619 seconds=4.353
+Epoch 82/100: train_mse=0.072333 val_mse=0.409619 seconds=4.353
+Epoch 83/100: train_mse=0.071292 val_mse=0.410048 seconds=4.391
+Epoch 83/100: train_mse=0.071292 val_mse=0.410048 seconds=4.391
+Epoch 84/100: train_mse=0.069268 val_mse=0.393158 seconds=4.351
+Epoch 84/100: train_mse=0.069268 val_mse=0.393158 seconds=4.351
+Epoch 85/100: train_mse=0.067244 val_mse=0.410614 seconds=4.301
+Epoch 85/100: train_mse=0.067244 val_mse=0.410614 seconds=4.301
+Epoch 86/100: train_mse=0.066487 val_mse=0.415853 seconds=4.357
+Epoch 86/100: train_mse=0.066487 val_mse=0.415853 seconds=4.357
+Epoch 87/100: train_mse=0.065883 val_mse=0.413621 seconds=4.298
+Epoch 87/100: train_mse=0.065883 val_mse=0.413621 seconds=4.298
+Epoch 88/100: train_mse=0.067185 val_mse=0.404131 seconds=4.310
+Epoch 88/100: train_mse=0.067185 val_mse=0.404131 seconds=4.310
+Epoch 89/100: train_mse=0.063396 val_mse=0.406487 seconds=4.275
+Epoch 89/100: train_mse=0.063396 val_mse=0.406487 seconds=4.275
+Epoch 90/100: train_mse=0.063677 val_mse=0.411814 seconds=4.347
+Epoch 90/100: train_mse=0.063677 val_mse=0.411814 seconds=4.347
+Epoch 91/100: train_mse=0.063128 val_mse=0.442979 seconds=4.297
+Epoch 91/100: train_mse=0.063128 val_mse=0.442979 seconds=4.297
+Epoch 92/100: train_mse=0.073016 val_mse=0.419639 seconds=4.320
+Epoch 92/100: train_mse=0.073016 val_mse=0.419639 seconds=4.320
+Epoch 93/100: train_mse=0.068251 val_mse=0.430537 seconds=4.307
+Epoch 93/100: train_mse=0.068251 val_mse=0.430537 seconds=4.307
+Epoch 94/100: train_mse=0.058242 val_mse=0.403564 seconds=4.315
+Epoch 94/100: train_mse=0.058242 val_mse=0.403564 seconds=4.315
+Epoch 95/100: train_mse=0.055489 val_mse=0.411640 seconds=4.301
+Epoch 95/100: train_mse=0.055489 val_mse=0.411640 seconds=4.301
+Epoch 96/100: train_mse=0.055914 val_mse=0.404200 seconds=4.280
+Epoch 96/100: train_mse=0.055914 val_mse=0.404200 seconds=4.280
+Epoch 97/100: train_mse=0.055796 val_mse=0.398773 seconds=4.288
+Epoch 97/100: train_mse=0.055796 val_mse=0.398773 seconds=4.288
+Epoch 98/100: train_mse=0.055487 val_mse=0.405558 seconds=4.258
+Epoch 98/100: train_mse=0.055487 val_mse=0.405558 seconds=4.258
+Epoch 99/100: train_mse=0.056152 val_mse=0.397867 seconds=4.360
+Epoch 99/100: train_mse=0.056152 val_mse=0.397867 seconds=4.360
+Epoch 100/100: train_mse=0.055919 val_mse=0.422436 seconds=4.323
+Epoch 100/100: train_mse=0.055919 val_mse=0.422436 seconds=4.323
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4003
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4003,
+  "smoke": false,
+  "best_epoch": 56,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.388937739434826,
+      "ci": 0.7446638938695773
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.30848566213365314,
+      "ci": 0.7628300444756011
+    }
+  },
+  "total_seconds": 437.45543620799754
+}
+
+Saved /kaggle/working/outputs/esm/kiba/split_cold_target/seed4003
+{
+  "dataset": "kiba",
+  "split": "split_cold_target",
+  "seed": 4003,
+  "smoke": false,
+  "best_epoch": 56,
+  "stopped_epoch": 100,
+  "device": "cuda",
+  "training_mean_baseline": {
+    "val": {
+      "all": {
+        "n": 17906,
+        "mean": 11.71024681844895,
+        "mse": 0.8072594587866522,
+        "ci": 0.5
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17609,
+        "mean": 11.71024681844895,
+        "mse": 0.7438064361741439,
+        "ci": 0.5
+      }
+    }
+  },
+  "val": {
+    "all": {
+      "n": 17906,
+      "mse": 0.388937739434826,
+      "ci": 0.7446638938695773
+    }
+  },
+  "test": {
+    "all": {
+      "n": 17609,
+      "mse": 0.30848566213365314,
+      "ci": 0.7628300444756011
+    }
+  },
+  "total_seconds": 437.45543620799754
+}
+
+----- rc=0 wall=7.4 min (4.45 s/epoch) -----
+
+Grid wall time 44.4 min since start
+  split_cold_target          seed4001 hybrid    rc=0    7.4 min
+  split_cold_target          seed4001 control   rc=0    7.4 min
+  split_cold_target          seed4002 hybrid    rc=0    7.4 min
+  split_cold_target          seed4002 control   rc=0    7.3 min
+  split_cold_target          seed4003 hybrid    rc=0    7.3 min
+  split_cold_target          seed4003 control   rc=0    7.4 min
+FAILED RUNS: none
+SKIPPED    : none
+split_cold_target          k-mer within-ligand CI 0.6467  (recomputed here; the float32 similarity matmul makes this machine-dependent at the 0.005 level)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [4]":
+---------------------------------------------------------------------------
+KeyError                                  Traceback (most recent call last)
+/tmp/ipykernel_24/2341738983.py in <cell line: 0>()
+    124             "mse": payload["test"]["all"]["mse"],
+    125             "ci": payload["test"]["all"]["ci"],
+--> 126             "unc_mse": payload["test"]["uncensored"]["mse"],
+    127             "within": within_ligand(frame, "pred"),
+    128         })
+
+KeyError: 'uncensored'
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 81287 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 398680 bytes to __results__.html
