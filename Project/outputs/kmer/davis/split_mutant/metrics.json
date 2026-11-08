@@ -1,0 +1,59 @@
+{
+  "method": "kmer-knn",
+  "dataset": "davis",
+  "split": "split_mutant",
+  "neighbours": 20,
+  "sharpening": 8,
+  "val_mse": 0.2830214929733421,
+  "leakage_check": {
+    "kmer": 3,
+    "max_test_train_similarity": 0.9993035197257996,
+    "test_targets_above_limit": 44,
+    "limit": 0.95,
+    "n_test_targets": 44,
+    "n_train_targets": 379
+  },
+  "coverage": {
+    "test_pairs": 2992,
+    "pairs_with_trained_drug": 2992,
+    "pairs_on_global_mean": 0,
+    "test_ligands": 68,
+    "matched_ligands": 63
+  },
+  "test": {
+    "all": {
+      "n": 2992,
+      "mse": 0.3210181352950926,
+      "ci": 0.9138651513869858
+    },
+    "uncensored": {
+      "n": 1298,
+      "mse": 0.5996804368838584,
+      "ci": 0.8173648878060984
+    }
+  },
+  "training_mean_baseline": {
+    "test": {
+      "all": {
+        "n": 2992,
+        "mean": 5.396335971845781,
+        "mse": 1.729879992231726,
+        "ci": 0.5
+      },
+      "uncensored": {
+        "n": 1298,
+        "mean": 5.396335971845781,
+        "mse": 3.7825143956768876,
+        "ci": 0.5
+      }
+    }
+  },
+  "within_ligand": {
+    "ci": 0.8358400280898606,
+    "n_ligands_ranked": 63,
+    "predicted_spread": 1.0090234971680243,
+    "measured_spread": 1.0483512237067034,
+    "dispersion_ratio": 0.9624861156744529,
+    "basis": "matched ligand set: >=2 measured test pairs and non-zero measured spread"
+  }
+}
