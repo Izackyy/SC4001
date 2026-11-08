@@ -1186,6 +1186,12 @@ take a few minutes.
 * `uv run python -m analysis.endpoint_controls` scores predictors that are constant within each
   drug and therefore cannot order unseen proteins. It is the evidence that pooled CI and
   uncensored MSE cannot carry a cold-target claim, and that within-ligand CI can.
+* `uv run python -m analysis.score_kiba_hybrid` scores the Phase 10 and 11 KIBA hybrid runs from
+  the checkpoints pulled into `outputs/kaggle_logs/`. Those two kernels trained all twelve runs
+  and then died in their own scoring cell on `KeyError: 'uncensored'`, because KIBA has no
+  censored labels and so no `test.uncensored` block; this recovers the result without re-spending
+  the GPU. It also re-derives MSE and pooled CI from the predictions as a cross-check on the
+  saved metrics.
 
 Two conventions are mandatory in anything added here, because breaking either produced wrong
 numbers once and neither raises an error:
