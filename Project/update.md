@@ -675,3 +675,241 @@ the sign is positive on all three new partitions. Secondary: paired MSE and unce
 against the same control. Reported but **not** a pass condition: hybrid minus k-mer, which Phase
 5c tied. The **four partitions** are the replication units; nine seeds inside one partition are
 not nine independent tests of the method.
+
+### 13.4 Phase 8, the outcome: not confirmed, and the shape of the failure
+
+Run on 2026-11-07, Kaggle T4 x2, 29 min. The full grid completed: eighteen runs, every one
+`rc=0`, none skipped by the 50-minute budget guard. Pulled to
+`outputs/kaggle_logs/sc4001-phase8-davis-hybrid-confirm/`.
+
+**Primary endpoint, paired by seed, hybrid minus control on within-ligand CI.**
+
+| partition | difference | t | seed signs | positive |
+| --- | --- | --- | --- | --- |
+| s4002 | **+0.0526** | +5.37 | + + + | yes |
+| s4003 | +0.0127 | +1.10 | + - + | yes, weakly |
+| s4004 | **-0.0014** | -0.09 | - - + | no |
+
+By the rule fixed in 13.3 the claim is **not confirmed**: the sign must be positive on all three
+new partitions and on s4004 it is not. The margin there is -0.0014 against a seed-to-seed spread
+an order of magnitude larger, so s4004 is a tie, not a defeat; but a tie is not a confirmation and
+the rule was written to stop exactly this result being read as one.
+
+**Secondary endpoints, same pairing.**
+
+| partition | test MSE | uncensored MSE | pooled test CI |
+| --- | --- | --- | --- |
+| s4002 | -0.0061 (t=-0.98) | +0.0030 (t=+0.15) | +0.0173 (t=+3.66) |
+| s4003 | **-0.0663** (t=-2.95) | **-0.3097** (t=-3.37) | +0.0124 (t=+4.74) |
+| s4004 | +0.0139 (t=+0.55) | +0.0574 (t=+0.69) | +0.0061 (t=+0.89) |
+
+s4003 is the one partition where the hybrid also lowers error, and it does so on both views with
+all three seed signs aligned. s4002 wins on ordering while leaving error untouched; s4004 is null
+throughout. Pooled test CI is positive on all three, but by 13.2 a protein-blind predictor reaches
+0.7633 against the trained CNN's 0.7885, so pooled CI cannot be offered as the confirming
+endpoint, however convenient its signs are here.
+
+**Against the other parent, reported and not a pass condition.** Hybrid minus the k-mer lookup on
+within-ligand CI: +0.0091 on s4002, -0.0027 on s4003, +0.0154 on s4004. The Phase 5c tie holds.
+Three partitions on, the hybrid has still not separated from the lookup it is built from.
+
+**What this adds up to.** Phase 5c's s4001 result was not a fluke -- it replicates decisively on
+s4002 and weakly on s4003 -- but it is **partition-dependent**, which a one-partition design could
+not have revealed. The pattern tracks 13.1: the offset helps where some test protein sits near a
+training protein, and s4004 is the partition where that is least true (k-mer uncensored MSE 1.4281
+against s4001's 0.6875). Where target similarity carries no signal, supplying it as an offset
+changes nothing, and the hybrid collapses onto its control. The honest statement is that an
+explicit similarity signal beats a learned protein encoder on two of three held-out partitions and
+is indistinguishable from it on the third, with the partitions ordered by how much similarity there
+was to supply.
+
+Re-running with more seeds is ruled out by 13.3: the four partitions are the replication units.
+
+**One measurement caveat.** The k-mer within-ligand CI in the table above is the local figure. The
+kernel recomputed the same quantity on Kaggle and got 0.8110 / 0.7651 / 0.6463 against the local
+0.8093 / 0.7629 / 0.6515, up to 0.0052 apart. `kmer_similarity` does a float32 BLAS matmul and
+`predict_pairs` selects neighbours with a hard top-k threshold, so near-tied similarities flip
+between machines. Partition membership is not implicated -- `resolve_split_column` reads a saved
+column -- so the offsets stay aligned and no leakage follows. The verdict is untouched: both arms
+of every pair read one offset file, and the vs-k-mer signs are the same under either reference. A
+float64 matmul would fix it and is deliberately not applied, because it would invalidate every
+saved offset file.
+
+**Superseded in part.** The "offset helps where similarity is available" reading above was written
+from DAVIS alone and is weaker than it sounds. 13.5.2 shows the hybrid winning on both KIBA
+partitions, including the one with less similarity to supply, and 13.5.3 restates the pattern
+against a quantity that actually orders all five partitions -- the k-mer lookup's own within-ligand
+CI, not the lookup's pooled MSE and not raw 3-mer cosine. 13.5.4 then finds a split where 3-mer
+cosine is near-maximal and the offset makes error three times worse. Read this paragraph as
+pointing at 13.5.3's hypothesis, not as a mechanism established here.
+
+### 13.5 Four exploratory grids: what the offset is actually doing, and what the floor is not
+
+Run on 2026-11-07 after Phase 8, 2h20m of Kaggle T4 across five kernels. These are
+**exploratory**: Phase 8 was one pre-registered test, and running four more grids and keeping
+whatever is positive is a different activity. Each fixed its endpoint and its predicted direction
+in its own notebook before the runs, so a surprise cannot be reinterpreted afterwards, and two of
+the four predictions were duly falsified. They belong in the discussion, not in the results as
+confirmed claims.
+
+#### 13.5.1 The pKd floor is not the cause of the deficit
+
+`kaggle/sc4001-phase9b-davis-censored-loss-esm/`, 24 runs, frozen-ESM encoder at width 96, four
+cold-target partitions x three seeds x {CensoredMSE, plain MSE}. 69.6% of DAVIS training labels
+are the statement "pKd <= 5.0" stored as 5.0, and plain MSE punishes the model for predicting
+below it, so the floor was a standing candidate explanation for the whole cold-target deficit.
+CensoredMSE (Svensson et al. 2024, arXiv 2409.04313) charges a left-censored pair nothing once the
+prediction is at or below the floor.
+
+| partition | uncensored MSE (primary) | full test MSE | within-ligand CI | pooled test CI |
+| --- | --- | --- | --- | --- |
+| s4001 | -0.0205 (t=-0.43) | **+0.0635** (t=+2.36) | +0.0129 | +0.0102 |
+| s4002 | **+0.1446** (t=+7.84) | **+0.0833** (t=+3.24) | +0.0027 | +0.0021 |
+| s4003 | +0.0019 (t=+0.01) | **+0.0798** (t=+2.47) | +0.0088 | +0.0037 |
+| s4004 | -0.0500 (t=-0.73) | **+0.0553** (t=+2.99) | +0.0070 | +0.0074 |
+
+Differences are CensoredMSE minus plain, paired by seed. The primary endpoint, uncensored MSE,
+is **null**: two partitions negative, two positive, and the only strongly significant effect
+(+0.1446 on s4002) is in the *wrong* direction. The loss does not improve the measured readings.
+
+What it does do is exactly what was predicted and written down beforehand: **full test MSE rises
+on all four partitions, every seed sign aligned, t from +2.36 to +3.24.** That matters
+methodologically. The registered prediction was that removing the floor penalty would let
+predictions drift below 5.0 and that full MSE would therefore get worse; it did, uniformly. So the
+loss engaged as designed and the null on uncensored MSE is a real null, not a silent no-op.
+
+**This grid named the wrong primary endpoint, and the error is ours.** 13.2 established
+within-ligand CI as this project's primary endpoint precisely *because* uncensored MSE is
+degenerate: a per-drug-constant predictor that cannot order targets at all beats the trained CNN
+on it, 0.8113 against 1.1237. Phase 9b then registered uncensored MSE as its primary. The excuse
+is that the comparison here is two training objectives on one architecture, not an argument that a
+model learned about proteins, so 13.2's specific failure mode does not bite. The excuse is not
+good enough: an endpoint a blind predictor can win should not be the primary anywhere in this
+project, and the hierarchy in 13.2 is a decision in force, not a suggestion.
+
+Nothing in the conclusion turns on it, which is the only reason this is a note and not a re-run.
+Read under the project's own primary endpoint, within-ligand CI is positive on all four partitions
+(+0.0129, +0.0027, +0.0088, +0.0070) and no individual margin clears t=1.7; four aligned signs out
+of four is worth a sign test at best (p ~ 0.06). So the loss is weakly positive on ordering and
+null on error under either endpoint, and "the floor is not the cause" survives both readings.
+
+**Reading.** Censoring is a real property of the data and the loss respects it correctly, but
+respecting it does not recover performance on unseen targets. Together with 13.1's homology
+gradient this narrows the deficit further: it is not an artefact of the assay floor, and it is not
+an optimisation or adaptation failure either. It is where 13.1 put it.
+
+The first attempt at this grid, `sc4001-phase9-davis-censored-loss`, used the **CNN** encoder and
+is kept as a partial record only. Its budget guard was seeded with the ESM arm's 1.8 min/run while
+a CNN run takes 13.5 min -- the CNN convolves every protein sequence up to 1000 residues on every
+epoch, the frozen-ESM arm reads a precomputed vector and does no protein convolution at all, about
+8.5x per epoch. The guard skipped 21 of 24 runs and named each, which is why this cost one kernel
+rather than a silent partial grid. Three runs finished, giving one censored/plain pair on one
+partition, which is not a comparison and is not read as one.
+
+#### 13.5.2 The offset is not a floor prior: KIBA, where nothing is censored
+
+`kaggle/sc4001-phase10-kiba-hybrid-strong/` and `sc4001-phase11-kiba-hybrid-weak/`, 12 runs,
+frozen-ESM width 96, hybrid against width-matched control, three seeds per partition. KIBA's
+`censored` column is **all zeros**, which is the point: on DAVIS the offset could have been acting
+as a prior about the pKd floor rather than as a similarity signal, and DAVIS cannot separate those
+because it is 70% censored throughout.
+
+Both kernels trained all twelve runs successfully and then died in their own scoring cell on
+`KeyError: 'uncensored'`, because `evaluate_subsets` writes no `test.uncensored` block when
+nothing is censored. No GPU was re-spent: `analysis/score_kiba_hybrid.py` scores them from the
+pulled checkpoints on CPU and re-derives MSE and pooled CI from the predictions as a cross-check.
+
+| partition | k-mer within-lig CI | hybrid - control, within-lig CI | test MSE | hybrid - k-mer |
+| --- | --- | --- | --- | --- |
+| KIBA s4001 | 0.6467 | **+0.0249** (t=+4.21, + + +) | **-0.0217** (t=-4.03) | **+0.0176** |
+| KIBA s4004 | 0.6869 | **+0.0358** (t=+2.61, + + +) | -0.0097 (t=-0.43) | -0.0056 |
+
+The hybrid beats the learned protein encoder on both partitions with every seed sign aligned, on a
+dataset with **no censored labels anywhere**. The offset therefore carries genuine target
+information and is not a floor prior. On s4001 it also beats the k-mer lookup itself by +0.0176 --
+the first partition anywhere in this project where the hybrid separates from its own parent rather
+than tying it.
+
+**The registered prediction was falsified, and the reason was a design error of ours.** We
+predicted a positive margin on the "strong" partition and near zero on the "weak" one, mirroring
+DAVIS. Both are positive and the "weak" one is larger. On inspection the labels were assigned by
+pooled **test MSE** (0.2788 against 0.3999) while the primary endpoint is **within-ligand CI**, and
+on that metric the ordering reverses: 0.6467 against 0.6869, so s4004 is the stronger partition by
+the endpoint that the experiment is actually measured on.
+
+#### 13.5.3 A post-hoc pattern across five partitions, offered as a hypothesis
+
+Ordering every partition where a hybrid-minus-control margin exists by the k-mer lookup's own
+within-ligand CI:
+
+| partition | k-mer within-lig CI | hybrid margin |
+| --- | --- | --- |
+| DAVIS s4002 | 0.8093 | +0.0526 |
+| DAVIS s4003 | 0.7629 | +0.0127 |
+| KIBA s4004 | 0.6869 | +0.0358 |
+| DAVIS s4004 | 0.6515 | -0.0014 |
+| KIBA s4001 | 0.6467 | +0.0249 |
+
+Monotone within each dataset and in the same direction in both: the hybrid's advantage over a
+learned encoder grows with how well the k-mer lookup can order targets inside a single drug. That
+quantity is computable from sequences alone, before any training, so it is a usable rule for
+deciding whether the offset is worth adding to a given split.
+
+This was noticed **after** seeing the data and is therefore a hypothesis, not a result. It would
+need a split chosen in advance for its k-mer within-ligand CI, with the margin predicted before
+the runs, to count as evidence. It is recorded here so that test can be written, and so that
+13.4's similarity-gradient wording is read as the weaker claim it is.
+
+#### 13.5.4 Maximal sequence similarity is not maximal predictive similarity
+
+`kaggle/sc4001-phase12-davis-mutant-hybrid/`, 6 runs, 12 min. The mutant split holds out **point
+mutants of training targets**, so 3-mer cosine to training is near 1.0 by construction. The k-mer
+lookup alone, tuned on this split's validation set (neighbours 20, sharpening 8), reaches
+within-ligand CI **0.8358** with test MSE 0.3210 -- most of the mutant task is solved by sequence
+similarity with nothing learned. The registered prediction was that the offset would help here
+*more* than on any cold-target partition.
+
+| endpoint | hybrid - control | t | signs |
+| --- | --- | --- | --- |
+| within-ligand CI | +0.0114 | +1.52 | + + + |
+| test MSE | **+0.5485** | +8.51 | + + + |
+| uncensored MSE | **+1.0973** | +7.39 | + + + |
+| pooled test CI | -0.0044 | -2.38 | - - - |
+
+Direction right on ordering, magnitude wrong: +0.0114 is *smaller* than s4002's +0.0526, so
+"largest margin anywhere" is falsified. And error collapses. The hybrid's test MSE is 0.8980
+against the control's 0.3494 and the k-mer lookup's own 0.3210 -- **worse than both its parents.**
+
+The likely reason, and it is inferred rather than measured: a point mutation leaves 3-mer
+similarity essentially unchanged while moving affinity substantially, which is the entire premise
+of a mutant stress test. The offset hands over the wild type's measurement for a mutant whose
+affinity has shifted, and a learned correction cannot undo a confident wrong prior -- it adds
+variance instead. So the offset is only as good as the assumption that sequence-similar targets
+bind similarly: true across unrelated kinases, false across point mutants of one kinase. This
+bounds 13.5.3's rule rather than contradicting it, since 3-mer cosine to training and the lookup's
+within-ligand CI come apart exactly here.
+
+#### 13.5.5 What the batch changes
+
+* The assay floor is ruled out as the cause of the cold-target deficit (13.5.1), by a loss that
+  demonstrably engaged.
+* The offset is ruled in as a similarity signal rather than a floor prior (13.5.2), on a dataset
+  with no floor.
+* The hybrid beats the k-mer lookup for the first time, on KIBA s4001 (13.5.2).
+* The offset's benefit tracks a quantity measurable before training (13.5.3), as a hypothesis.
+* The offset fails where sequence similarity and binding similarity diverge (13.5.4), which is a
+  stated limit rather than a defect to tune away.
+
+**Three of the four registered predictions were falsified.** Enumerated, so the tally cannot drift:
+
+| grid | registered prediction | outcome |
+| --- | --- | --- |
+| 9b | uncensored MSE falls under CensoredMSE | **falsified** -- null, and the one significant effect adverse |
+| 9b | full test MSE rises | **confirmed**, all four partitions, all signs |
+| 10+11 | positive on the strong KIBA partition, near zero on the weak | **falsified** -- both positive, weak one larger |
+| 12 | positive, and the largest margin anywhere | **falsified** -- positive but smaller than s4002, error 3x worse |
+
+An earlier draft of this section said "two of four" and missed the 9b primary. All three misses are
+recorded above with the reasoning that produced them, because an exploratory batch whose misses are
+deleted is not evidence of anything. The one confirmed prediction is the one that matters least on
+its own and most methodologically: it is what shows the loss engaged.
