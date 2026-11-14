@@ -913,3 +913,48 @@ An earlier draft of this section said "two of four" and missed the 9b primary. A
 recorded above with the reasoning that produced them, because an exploratory batch whose misses are
 deleted is not evidence of anything. The one confirmed prediction is the one that matters least on
 its own and most methodologically: it is what shows the loss engaged.
+
+### 13.6 The endpoint controls, on all nine partitions
+
+Section 13.2 established on **one** partition that a protein-blind control nearly matches the
+k-mer lookup on pooled CI and beats it on uncensored MSE, and that within-ligand CI resists. One
+partition cannot tell a property of an endpoint from an accident of s4001, so
+`analysis/endpoint_controls_all.py` repeats the construction on all four DAVIS and all four KIBA
+cold-target partitions plus the mutant split, against the k-mer lookup, the only arm measured on
+all nine. Three controls are scored per partition: each drug's training mean, its uncensored
+training mean, and the global training mean. None can order unseen proteins even in principle.
+
+**Endpoint 1, pooled CI.** Best control against the lookup:
+
+| dataset | partition | control | k-mer | shortfall |
+| --- | --- | --- | --- | --- |
+| DAVIS | s4001 | 0.7633 | 0.8385 | 0.0752 |
+| DAVIS | s4002 | 0.7283 | 0.8618 | 0.1335 |
+| DAVIS | s4003 | 0.7224 | 0.8355 | 0.1131 |
+| DAVIS | s4004 | 0.7449 | 0.7809 | **0.0359** |
+| DAVIS | mutant | 0.6765 | 0.9139 | 0.2374 |
+| KIBA | s4001 | 0.7266 | 0.7871 | 0.0605 |
+| KIBA | s4002 | 0.7029 | 0.7568 | 0.0539 |
+| KIBA | s4003 | 0.7169 | 0.7993 | 0.0823 |
+| KIBA | s4004 | 0.6950 | 0.7715 | 0.0765 |
+
+Mean shortfall 0.0965 over nine partitions, worst case 0.0359. A predictor that never reads the
+protein sequence lands within four points of a method whose entire content is protein similarity.
+
+**Endpoint 2, uncensored MSE** (DAVIS only; KIBA has no censored labels). The control does not
+merely approach the lookup, it **beats** it on two of five partitions: 1.0453 against 1.0551 on
+s4002 and 0.9023 against 1.4281 on s4004. It loses on s4001 (0.8113 against 0.6875), s4003
+(1.2988 against 0.9065) and the mutant split (1.8745 against 0.5997).
+
+**Endpoint 3, within-ligand CI.** Every control, on every one of the nine partitions, scores
+**exactly 0.5000**, while the lookup ranges 0.6467 to 0.8358. The result is structural rather
+than empirical: a predictor constant within a drug produces only ties inside that drug, and ties
+score half. That is the property being bought, and it is why this endpoint is primary.
+
+So 13.2's reading holds at nine partitions rather than one. **Pooled CI and uncensored MSE cannot
+carry a cold-target claim, and within-ligand CI can.** Anything in sections 1 to 12 reported on
+the first two alone should be re-read with that in mind, this document's own earlier readings
+included.
+
+Full table: `outputs/endpoint-controls/all_partitions.csv`; printed summary in `report.txt`
+beside it.
