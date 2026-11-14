@@ -1090,6 +1090,41 @@ The Kaggle kernel `kaggle/sc4001-phase5-davis-projwidth/` runs widths 256, 512 a
 three DAVIS seeds and **selects the width on validation MSE, never on test**. Unlike the kernel
 below it needs no internet, because the embeddings now ship in the dataset.
 
+### `--protein-encoder esm_seg`: pooling is the other confound, so it is also a flag
+
+Widening the projection bought fit and not ordering, which left whole-chain mean pooling as the
+remaining suspect from the three confounds listed in `update.md` section 3. Kinase binding is
+local: a drug contacts a pocket of a few dozen residues, and a flat mean over a chain of up to
+2549 residues puts that pocket in the denominator with everything else.
+
+`esm_seg` keeps the frozen model, the 1022-residue truncation and the projection width, and
+changes only the reduction. Each sequence arrives as `--esm-segments` contiguous segment means,
+and `EsmSegmentEncoder` learns one scalar per segment, softmaxes them and returns the weighted
+sum. The segments are precomputed, so this needs an embedding pass of its own:
+
+```bash
+uv run python -m src.esm_embed --sources davis --segments 64
+uv run python -m src.train --dataset davis --split split_cold_target \
+    --protein-encoder esm_seg --esm-segments 64 --max-epochs 100 --patience 100
+```
+
+`src.esm_embed --segments N` writes `data/processed/{source}_esm_seg{N}.npz` under the key
+`prot_segments`, shaped `(targets, N, 1280)`, beside the flat `{source}_esm.npz` rather than
+replacing it. The shortest processed target is 244 residues, so every segment is non-empty for
+any `N` up to 244 and no mask is needed. DAVIS at 64 segments is 139 MB in float32.
+
+**The arm strictly contains the flat-mean arm.** With a constant attention score the module
+reduces exactly to the projected flat mean, which `EsmSegmentEncoder` is unit-checked against, so
+a loss cannot be blamed on missing capacity and a win cannot come from width. The attention head
+adds 97 parameters over the flat arm's count.
+
+The flag pair is validated together: `esm_seg` without `--esm-segments`, or `--esm-segments` with
+any other encoder, is rejected by `parse_args`. Runs write to `outputs/esm-seg<N>/...`, a root of
+its own, so no earlier grid is touched. The Kaggle kernel
+`kaggle/sc4001-phase14-davis-esm-segment-pooling/` runs it against the width-matched flat arm over
+all four DAVIS cold-target partitions and three seeds, and **needs internet on**, because the
+per-residue hidden states are not in the attached dataset and the ESM-2 weights must be fetched.
+
 ### `src/kmer_offsets.py` and `--kmer-residual`: hand the network the similarity signal
 
 A zero-parameter k-mer baseline beats the CNN on 7 of 8 cold-target partitions, and widening the
@@ -1186,6 +1221,21 @@ take a few minutes.
 * `uv run python -m analysis.endpoint_controls` scores predictors that are constant within each
   drug and therefore cannot order unseen proteins. It is the evidence that pooled CI and
   uncensored MSE cannot carry a cold-target claim, and that within-ligand CI can.
+* `uv run python -m analysis.endpoint_controls_all` repeats those controls on all four DAVIS and
+  all four KIBA cold-target partitions plus the mutant split, against the k-mer lookup, which is
+  the only arm measured on all nine. The one-partition version above cannot tell a property of
+  the endpoints from an accident of s4001. Within-ligand CI reads exactly 0.5000 for every
+  control on all nine; the blind control comes within 0.0359 of the lookup's pooled CI at worst
+  and beats it outright on uncensored MSE on two of five DAVIS partitions. Writes
+  `outputs/endpoint-controls/all_partitions.csv`.
+* `uv run python -m analysis.mutant_mechanism` measures the explanation `update.md` 13.5.4 gave
+  for Phase 12's mutant blow-up, which that section flagged as inferred. It checks which training
+  protein 3-mer cosine ranks first for each held-out mutant, how close the offset is to the same
+  drug's wild-type measurement, how far affinity actually moved, and then decomposes the hybrid's
+  error by silencing the network. The decomposition is the part worth keeping: the offset alone
+  scores 0.3210, the same as the lookup, while the correction has sd 0.59 to 0.71 against a
+  residual sd of 0.566 and an error-minimising scale of about -0.1. Needs the Phase 12
+  checkpoints under `outputs/kaggle_logs/`, and says so and skips that step if they are absent.
 * `uv run python -m analysis.score_kiba_hybrid` scores the Phase 10 and 11 KIBA hybrid runs from
   the checkpoints pulled into `outputs/kaggle_logs/`. Those two kernels trained all twelve runs
   and then died in their own scoring cell on `KeyError: 'uncensored'`, because KIBA has no
