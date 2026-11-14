@@ -1254,6 +1254,31 @@ numbers once and neither raises an error:
 A script here that reproduces a published arm should print that arm's pooled figure and match it
 before any new number it prints is read.
 
+## Report
+
+The submitted report is `SC4001 Project Report.docx` at the repository root. It is **generated,
+not hand-edited**, so that no number in it can drift from the one in the write-up:
+
+```bash
+uv run python -m figures.make_report_figures          # figures from analysis artefacts
+python report/build_report.py <unpacked-docx-dir> .   # splice the body into the template
+```
+
+* `figures/make_report_figures.py` builds `figures/endpoint_validity.png` from
+  `outputs/endpoint-controls/all_partitions.csv`, so Figure 1 reads from the committed artefact
+  rather than from numbers retyped out of the write-up.
+* `report/build_report.py` holds every sentence, table cell and caption as literal strings and
+  splices them into the group's template, keeping its cover page and table-of-contents field. It
+  also enforces the handout's format requirements, which the template did not meet: the template
+  was US Letter at Arial 11pt and the handout requires **A4 at Arial 10pt**.
+* To rebuild, unzip the docx to a scratch directory, run the builder against it, and rezip with
+  `zip -XrD`. Two traps are logged in `.claude/mistakes.md`: the table-of-contents field contains
+  a copy of every heading string, so a heading cannot be located by its text alone, and the
+  resulting XML should be checked with a tag-stack walk rather than a parser, which reports where
+  an imbalance was detected and not where it began.
+* The handout caps the main content at **10 pages**, excluding the cover page, contents page,
+  references and appendix. The current draft runs pages 3 to 10.
+
 ## Version control
 
 The project is tracked from the repository root, one level above this directory.
