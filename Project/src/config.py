@@ -21,6 +21,7 @@ class Config:
     protein_encoder: str = "cnn"
     esm_dim: int = 1280
     esm_proj_dim: int = 0
+    esm_segments: int = 0
     kmer_residual: bool = False
     censored_loss: bool = False
     learning_rate: float = 1e-3
@@ -49,6 +50,8 @@ def output_path(config: Config) -> Path:
     phase = "phase2" if config.protein_encoder == "cnn" else config.protein_encoder
     if config.protein_encoder == "esm" and config.esm_proj_dim not in (0, config.filters[-1]):
         phase = f"esm-proj{config.esm_proj_dim}"
+    if config.protein_encoder == "esm_seg":
+        phase = f"esm-seg{config.esm_segments}"
     if config.kmer_residual:
         phase = f"kmer-residual-{phase}"
     if config.censored_loss:

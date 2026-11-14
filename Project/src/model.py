@@ -76,6 +76,63 @@ class EsmProteinEncoder(nn.Module):
         return self.layers(embeddings)
 
 
+class EsmSegmentEncoder(nn.Module):
+    """Pool a frozen ESM-2 sequence by learned attention over contiguous segments.
+
+    The flat-mean ESM arm averages every residue of a chain into one vector, and
+    Phase 5 left that whole-chain mean as the prime suspect for its flat ordering:
+    kinase binding is local, so averaging a 2549-residue protein dilutes the pocket
+    into the bulk. Widening the projection was tested and did not help, which ruled
+    out compression but not pooling.
+
+    This encoder keeps the same frozen embeddings and the same output width, so the
+    fusion and the whole regression head are unchanged, and varies only how the
+    chain is reduced to one vector. Each sequence arrives already summarised as
+    config.esm_segments contiguous segment means, precomputed by src.esm_embed, and
+    the module learns a scalar score per segment and returns their softmax-weighted
+    sum. A model that wants the flat mean can still reach it by driving the scores
+    to a constant, so this strictly contains the arm it is compared against.
+    """
+
+    def __init__(self, config: Config):
+        """Build the per-segment projection and the attention scorer.
+
+        Args:
+            config: ESM width, projection width (0 means config.filters[-1]),
+                segment count and dropout probability.
+
+        Raises:
+            ValueError: config.esm_segments is not positive.
+        """
+        super().__init__()
+        if config.esm_segments < 1:
+            raise ValueError("protein_encoder 'esm_seg' needs esm_segments >= 1.")
+        self.out_dim = config.esm_proj_dim or config.filters[-1]
+        self.segments = config.esm_segments
+        self.dropout = nn.Dropout(config.dropout)
+        self.project = nn.Linear(config.esm_dim, self.out_dim)
+        self.score = nn.Linear(self.out_dim, 1)
+        self.activation = nn.ReLU()
+
+    def forward(self, segments):
+        """Return attention-pooled protein features.
+
+        Args:
+            segments: Float tensor of shape (batch, esm_segments, esm_dim).
+
+        Returns:
+            Tensor of shape (batch, self.out_dim).
+
+        Raises:
+            ValueError: The segment dimension does not match the configured count.
+        """
+        if segments.shape[1] != self.segments:
+            raise ValueError(f"expected {self.segments} segments, got {segments.shape[1]}")
+        projected = self.project(self.dropout(segments))
+        weights = torch.softmax(self.score(projected), dim=1)
+        return self.activation((weights * projected).sum(dim=1))
+
+
 class DrugEncoder(nn.Module):
     """Encode SMILES tokens into a pooled drug representation."""
 
@@ -121,8 +178,12 @@ class DeepDTA(nn.Module):
         """
         super().__init__()
         self.drug_encoder = DrugEncoder(drug_vocab_size, config)
-        self.protein_encoder = (EsmProteinEncoder(config) if config.protein_encoder == "esm"
-                                else ProteinEncoder(protein_vocab_size, config))
+        if config.protein_encoder == "esm":
+            self.protein_encoder = EsmProteinEncoder(config)
+        elif config.protein_encoder == "esm_seg":
+            self.protein_encoder = EsmSegmentEncoder(config)
+        else:
+            self.protein_encoder = ProteinEncoder(protein_vocab_size, config)
         layers = []
         incoming = self.drug_encoder.out_dim + self.protein_encoder.out_dim
         for index, outgoing in enumerate(config.fc_dims):

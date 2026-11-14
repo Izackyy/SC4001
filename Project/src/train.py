@@ -73,9 +73,15 @@ def parse_args():
                         help="Epochs without a min_delta improvement before stopping. Set it to "
                              "--max-epochs to disable early stopping, which is required when "
                              "comparing two methods whose validation curves plateau.")
-    parser.add_argument("--protein-encoder", choices=("cnn", "esm"), default=defaults.protein_encoder,
+    parser.add_argument("--protein-encoder", choices=("cnn", "esm", "esm_seg"),
+                        default=defaults.protein_encoder,
                         help="cnn: the DeepDTA character CNN. esm: a frozen ESM-2 embedding per "
-                             "target, precomputed by src.esm_embed, projected by one linear layer.")
+                             "target, precomputed by src.esm_embed, projected by one linear layer. "
+                             "esm_seg: the same frozen model pooled into contiguous segments and "
+                             "combined by learned attention instead of one whole-chain mean.")
+    parser.add_argument("--esm-segments", type=int, default=defaults.esm_segments,
+                        help="Segments per sequence for --protein-encoder esm_seg. Needs "
+                             "src.esm_embed --segments N to have been run for this dataset.")
     parser.add_argument("--esm-proj-dim", type=int, default=defaults.esm_proj_dim,
                         help="Width of that linear projection. 0 uses the CNN branch's output "
                              "width (96), which matches the regression head exactly but is a 13x "
@@ -101,6 +107,9 @@ def parse_args():
         parser.error("--max-epochs and --batch-size must be positive.")
     if args.patience < 1:
         parser.error("--patience must be positive.")
+    if (args.protein_encoder == "esm_seg") != (args.esm_segments > 0):
+        parser.error("--protein-encoder esm_seg requires --esm-segments N, and --esm-segments "
+                     "only applies to that encoder.")
     if args.allow_cpu and not args.smoke:
         parser.error("--allow-cpu is reserved for correctness checks with --smoke.")
     if resolve_device() is None and not args.allow_cpu:
@@ -257,6 +266,7 @@ def main():
                     batch_size=min(args.batch_size, 8) if args.smoke else args.batch_size,
                     patience=args.patience, smoke=args.smoke,
                     protein_encoder=args.protein_encoder, esm_proj_dim=args.esm_proj_dim,
+                    esm_segments=args.esm_segments,
                     kmer_residual=args.kmer_residual, censored_loss=args.censored_loss)
     device = resolve_device() or torch.device("cpu")
     if device.type == "cpu":

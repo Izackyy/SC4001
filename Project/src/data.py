@@ -142,6 +142,39 @@ def load_esm_features(data_dir: Path, dataset: str, n_targets: int, esm_dim: int
     return torch.tensor(embeddings, dtype=torch.float32)
 
 
+def load_esm_segments(data_dir: Path, dataset: str, n_targets: int, esm_dim: int, segments: int):
+    """Load segment-pooled ESM-2 target embeddings in processed-target row order.
+
+    The array replaces the protein token tensor exactly as the flat embedding does,
+    so the pair dataset indexes it with the same prot_index and collation stacks the
+    per-target (segments, esm_dim) blocks into a batch without further changes.
+
+    Args:
+        data_dir: Processed-table directory.
+        dataset: Dataset name selecting {dataset}_esm_seg{segments}.npz.
+        n_targets: Expected row count, from the processed target table.
+        esm_dim: Expected embedding width.
+        segments: Expected segment count per sequence.
+
+    Returns:
+        Float32 tensor of shape (n_targets, segments, esm_dim).
+
+    Raises:
+        FileNotFoundError: The segment embeddings have not been precomputed.
+        ValueError: The array does not match the target table or configured widths.
+    """
+    path = data_dir / f"{dataset}_esm_seg{segments}.npz"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing; run python -m src.esm_embed "
+                                f"--segments {segments} --sources {dataset} first.")
+    with np.load(path, allow_pickle=False) as arrays:
+        embeddings = arrays["prot_segments"]
+    expected = (n_targets, segments, esm_dim)
+    if embeddings.shape != expected:
+        raise ValueError(f"{path} has shape {embeddings.shape}, expected {expected}.")
+    return torch.tensor(embeddings, dtype=torch.float32)
+
+
 def load_data(config: Config, data_dir: Path | None = None):
     """Load aligned token tables and make train/val/test loaders.
 
@@ -177,6 +210,9 @@ def load_data(config: Config, data_dir: Path | None = None):
         raise ValueError("Token arrays do not match entity row counts and vocab.json lengths.")
     if config.protein_encoder == "esm":
         prot_tokens = load_esm_features(data_dir, ds, len(targets), config.esm_dim)
+    elif config.protein_encoder == "esm_seg":
+        prot_tokens = load_esm_segments(data_dir, ds, len(targets), config.esm_dim,
+                                        config.esm_segments)
     offsets = None
     if config.kmer_residual:
         offset_path = data_dir / f"{ds}_{config.split}_kmer_offset.npz"

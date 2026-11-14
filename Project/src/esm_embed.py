@@ -41,6 +41,10 @@ def parse_args():
                         help="Residues kept per sequence; ESM-2 was trained at 1024 tokens.")
     parser.add_argument("--limit", type=int, default=None,
                         help="Embed only the first N sequences and write nothing: a timing probe.")
+    parser.add_argument("--segments", type=int, default=0,
+                        help="Write N contiguous segment means per sequence instead of one "
+                             "whole-chain mean, to test whether flat pooling is what flattens "
+                             "the ordering. Saves {source}_esm_seg{N}.npz.")
     return parser.parse_args()
 
 
@@ -99,6 +103,56 @@ def embed(sequences, tokenizer, model, max_residues: int, device) -> np.ndarray:
     return stacked
 
 
+@torch.inference_mode()
+def embed_segments(sequences, tokenizer, model, max_residues: int, device,
+                   segments: int) -> np.ndarray:
+    """Reduce each sequence to a fixed number of contiguous segment means.
+
+    The flat arm averages every residue into one vector. This keeps the same frozen
+    model and the same truncation but divides the residues into `segments` contiguous
+    blocks of near-equal length and means within each, so local structure survives at
+    roughly the block's resolution instead of being averaged away. The shortest
+    processed target is 244 residues, so every block is non-empty for any segment
+    count up to 244 and no mask is needed.
+
+    Args:
+        sequences: Iterable of amino-acid strings.
+        tokenizer: ESM-2 tokenizer.
+        model: ESM-2 model in evaluation mode.
+        max_residues: Residues kept per sequence before tokenisation.
+        device: Torch device holding the model.
+        segments: Segments per sequence.
+
+    Returns:
+        Float32 array of shape (len(sequences), segments, hidden width).
+
+    Raises:
+        ValueError: A sequence is shorter than the segment count, or an embedding is
+            not finite.
+    """
+    blocks = []
+    started = time.perf_counter()
+    for position, sequence in enumerate(sequences):
+        kept = sequence[:max_residues]
+        if len(kept) < segments:
+            raise ValueError(f"sequence {position} has {len(kept)} residues, fewer than the "
+                             f"{segments} segments requested.")
+        batch = tokenizer(kept, return_tensors="pt").to(device)
+        # Drop the leading cls and trailing eos token before pooling.
+        hidden = model(**batch).last_hidden_state[0][1:-1]
+        edges = np.linspace(0, hidden.shape[0], segments + 1).astype(int)
+        blocks.append(torch.stack([hidden[start:end].mean(dim=0)
+                                   for start, end in zip(edges[:-1], edges[1:])]
+                                  ).float().cpu().numpy())
+        if (position + 1) % 25 == 0:
+            rate = (time.perf_counter() - started) / (position + 1)
+            print(f"  {position + 1}/{len(sequences)} at {rate:.2f} s/sequence", flush=True)
+    stacked = np.stack(blocks).astype(np.float32)
+    if not np.isfinite(stacked).all():
+        raise ValueError("ESM-2 produced a nonfinite segment embedding.")
+    return stacked
+
+
 def main():
     """Embed every requested source and save one npz per source.
 
@@ -120,15 +174,23 @@ def main():
             sequences = sequences.iloc[:args.limit]
         print(f"{source}: {len(sequences)} sequences", flush=True)
         started = time.perf_counter()
-        embeddings = embed(sequences, tokenizer, model, args.max_residues, device)
+        if args.segments:
+            embeddings = embed_segments(sequences, tokenizer, model, args.max_residues, device,
+                                        args.segments)
+        else:
+            embeddings = embed(sequences, tokenizer, model, args.max_residues, device)
         elapsed = time.perf_counter() - started
         print(f"{source}: {embeddings.shape} in {elapsed / 60:.1f} min "
               f"({elapsed / len(sequences):.2f} s/sequence)", flush=True)
         if args.limit:
             print(f"{source}: timing probe only, nothing written.", flush=True)
             continue
-        destination = DATA_DIR / f"{source}_esm.npz"
-        np.savez_compressed(destination, prot_embeddings=embeddings)
+        if args.segments:
+            destination = DATA_DIR / f"{source}_esm_seg{args.segments}.npz"
+            np.savez_compressed(destination, prot_segments=embeddings)
+        else:
+            destination = DATA_DIR / f"{source}_esm.npz"
+            np.savez_compressed(destination, prot_embeddings=embeddings)
         print(f"Saved {destination}", flush=True)
 
 
