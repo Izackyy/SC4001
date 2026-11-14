@@ -1,0 +1,41 @@
+DAVIS split_mutant: 44 held-out mutant proteins, 379 training proteins.
+
+STEP 1  Which training protein does 3-mer cosine rank first for each mutant?
+  top neighbour is the mutant's own wild type: 44 of 44 (100%)
+  cosine to that top neighbour: median 0.9977, min 0.9947
+  cosine to its own wild type:  median 0.9977, min 0.9947
+
+STEP 2  Is the offset the wild type's measurement?
+  2992 mutant test pairs, 2434 with the same drug measured against the wild type,
+  of which 1017 have both readings off the pKd 5.0 floor.
+  all matched pairs          mean |offset - wild score| 0.0005, median 0.0001, within 0.05: 100%
+                             correlation(offset, wild score) r = 1.0000
+  both readings uncensored   mean |offset - wild score| 0.0010, median 0.0003, within 0.05: 100%
+                             correlation(offset, wild score) r = 1.0000
+
+STEP 3  How far has the affinity actually moved, wild type to mutant?
+  all matched pairs          mean |mutant - wild| 0.2426, median 0.0000, 90th pct 0.7410, max 4.0915
+  both readings uncensored   mean |mutant - wild| 0.4629, median 0.2960, 90th pct 1.0744, max 3.9517
+
+STEP 4  Does that movement account for the offset's error?
+  all matched pairs          offset MSE against mutant truth      0.2805
+                             wild-type-value MSE against the same  0.2807
+                             ratio 0.999
+  both readings uncensored   offset MSE against mutant truth      0.4874
+                             wild-type-value MSE against the same  0.4878
+                             ratio 0.999
+
+STEP 5  Where does the hybrid's error actually come from?
+  seed   offset only hybrid    control   correction sd residual sd corr    best scale
+  4001   0.3210      0.8475    0.3236    0.6284        0.5663      -0.119  -0.107    
+  4002   0.3210      0.9963    0.3259    0.7130        0.5663      -0.111  -0.088    
+  4003   0.3210      0.8500    0.3987    0.5921        0.5663      -0.121  -0.107    
+
+  'offset only' is the hybrid with its network silenced. 'best scale' is the multiple
+  of the correction that would minimise error: near 0 means the correction carries no
+  usable signal and the right move is to ignore it, near 1 means it is well calibrated.
+
+Reading: the mechanism in update.md 13.5.4 is confirmed when step 1 is near-unanimous,
+step 2 shows the offset sitting on the wild type's reading, step 3 shows the affinity
+moving by much more than step 2's gap, and step 4's ratio is near 1 -- which together
+say the offset is the wild type's answer and its error IS the mutation's effect.
