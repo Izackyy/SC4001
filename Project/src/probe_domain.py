@@ -162,6 +162,12 @@ def held_out_auc(features, labels, rng, folds=5, weight_decay=1e-2):
         positive_weight = (1 - y.mean()) / y.mean()
 
         def closure():
+            """Re-evaluate the penalised logistic loss for one LBFGS step.
+
+            Returns:
+                The class-weighted cross-entropy plus the L2 penalty, with
+                gradients already accumulated on weight and bias.
+            """
             optimizer.zero_grad()
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
                 x @ weight + bias, y, pos_weight=positive_weight) + weight_decay * (weight * weight).sum()
@@ -192,6 +198,15 @@ def probe_table(own, external, roles, rng, null_draws=5):
     train, val, test = own[roles == "train"], own[roles == "val"], own[roles == "test"]
 
     def auc(a, b):
+        """Score how separable two protein groups are under this representation.
+
+        Args:
+            a: Feature rows labelled as the negative class.
+            b: Feature rows labelled as the positive class.
+
+        Returns:
+            Held-out AUC of a logistic probe trained to tell a from b.
+        """
         labels = np.r_[np.zeros(len(a)), np.ones(len(b))].astype(int)
         return held_out_auc(np.vstack([a, b]), labels, rng)
 
