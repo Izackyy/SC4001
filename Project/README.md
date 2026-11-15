@@ -1272,12 +1272,48 @@ python report/build_report.py <unpacked-docx-dir> .   # splice the body into the
   also enforces the handout's format requirements, which the template did not meet: the template
   was US Letter at Arial 11pt and the handout requires **A4 at Arial 10pt**.
 * To rebuild, unzip the docx to a scratch directory, run the builder against it, and rezip with
-  `zip -XrD`. Two traps are logged in `.claude/mistakes.md`: the table-of-contents field contains
-  a copy of every heading string, so a heading cannot be located by its text alone, and the
+  `zip -XrD`. Three traps are logged in `.claude/mistakes.md`: the table-of-contents field
+  contains a copy of every heading string, so a heading cannot be located by its text alone; the
   resulting XML should be checked with a tag-stack walk rather than a parser, which reports where
-  an imbalance was detected and not where it began.
+  an imbalance was detected and not where it began; and **never rebuild from a docx that Word has
+  re-saved**. Word rewrites the package, embedding fonts and dropping parts, and a plain rezip of
+  that tree gives a file Word then refuses as corrupted. Keep the pre-Word zip as the source for
+  the next edit.
+* Opening the result once in Word is still required, to refresh the table-of-contents field and
+  to export the PDF; the cached page numbers are otherwise the template's.
 * The handout caps the main content at **10 pages**, excluding the cover page, contents page,
   references and appendix. The current draft runs pages 3 to 10.
+
+## Code submission folder
+
+`group_149_codes/` at the repository root is the code half of the NTULearn submission. It is a
+**copy**, not a second source tree: edit `Project/`, then rebuild the copy. It holds `src/`,
+`analysis/`, `notebooks/`, `kaggle/`, `jobs/`, `figures/make_report_figures.py`,
+`report/build_report.py`, `pyproject.toml`, `uv.lock`, its own reproduction `README.md`, and two
+small artefacts under `outputs/` (`endpoint-controls/`, `mutant-mechanism/`) so the figure script
+and the Section 6.2 and 6.6 numbers can be checked without a GPU. 86 files, 2.0 MB.
+
+Excluded deliberately: `data/raw/` (third-party, not ours to redistribute), `data/processed/`
+(rebuilt by `notebooks/01_data.ipynb`), checkpoints, `outputs/kaggle_logs/`, `__pycache__`, and
+anything holding a credential.
+
+`group_149_codes/README.md` is the reproduction document the handout asks for: dependencies, data
+preparation, a command per reported result, and how the Kaggle runs were driven. **Every command
+in it that can run without a GPU was executed from the copied folder before being written down** -
+the five unit tests, the CPU smoke run, and `figures.make_report_figures`. Two commands lifted
+from this README did not survive that check and are corrected there: pytest is not a dependency,
+so the tests run as `python -m unittest src.test_metrics src.test_dann`, and `src.probe_domain`
+requires `--dataset` and takes `--run`. Keep that rule when the folder is rebuilt; entry 53 in
+`.claude/mistakes.md` has the detail.
+
+Docstring coverage is complete: all 134 functions and classes across the 26 modules in `src/`,
+`analysis/`, `figures/`, `report/` and `kaggle/` carry one, which is the handout's "comment your
+code" requirement. This prints nothing when that holds, so check it before rebuilding the folder
+rather than after:
+
+```powershell
+uv run python -c "import ast,pathlib; [print(p, n.lineno, n.name) for p in pathlib.Path('.').glob('*/*.py') for n in ast.walk(ast.parse(p.read_text(encoding='utf-8'))) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) and not ast.get_docstring(n)]"
+```
 
 ## Version control
 
