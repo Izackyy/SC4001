@@ -1,1 +1,9 @@
 .claude/
+
+# Word lock files and built submission bundles
+~$*
+*.zip
+
+# transient watcher logs
+kaggle_watch.log
+*_watch.log

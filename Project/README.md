@@ -1242,6 +1242,24 @@ take a few minutes.
   censored labels and so no `test.uncensored` block; this recovers the result without re-spending
   the GPU. It also re-derives MSE and pooled CI from the predictions as a cross-check on the
   saved metrics.
+* `uv run python -m analysis.shuffled_sequence_control` permutes the residues inside every target
+  sequence, which preserves amino-acid composition and length exactly while destroying every
+  3-mer, rebuilds and retunes the lookup on the permuted sequences, and writes
+  `outputs/shuffled-control/report.json`. It is the negative control for the lookup: within-ligand
+  CI falls on 8 of 8 partitions, by 0.1706 on average, to a mean of 0.5370 against the 0.5000 a
+  protein-blind predictor scores. The control is retuned on validation rather than handed the real
+  run's hyperparameters, so it gets its best shot and the comparison stays conservative.
+* `uv run python -m analysis.phase15_cnn_residual` scores the Phase 15 CNN-plus-offset arm against
+  its CNN control on within-ligand CI, from the checkpoints pulled into
+  `outputs/kaggle_logs/phase15/`, and writes `outputs/phase15/within_ligand.json`. Those two
+  kernels also trained all 24 runs and then died in their scoring cell, on
+  `ValueError: too many values to unpack (expected 4)`, because that cell was copied from Phase 8
+  and `PairDataset` has since grown a fifth element, the censor flag.
+
+**Three kernels have now trained successfully and failed in their own scoring cell**, each for a
+different reason, each after the GPU was already spent. Put a one-batch scoring smoke check
+*before* the training grid in any new kernel, and re-read the `src/` it calls rather than trusting
+a cell copied from an earlier phase.
 
 Two conventions are mandatory in anything added here, because breaking either produced wrong
 numbers once and neither raises an error:
@@ -1256,8 +1274,20 @@ before any new number it prints is read.
 
 ## Report
 
-The submitted report is `SC4001 Project Report.docx` at the repository root. It is **generated,
-not hand-edited**, so that no number in it can drift from the one in the write-up:
+**The report was generated until 16 Nov 2026, and is now hand-edited. Do not regenerate it.** The
+submitted artefact is `SC4001 Project Report updated.docx` at the repository root, which carries
+hand edits from the cover through Section 4 that exist in no other file. `build_report.py`
+replaces the entire body from the Abstract onward, so running it against that file would destroy
+them, and the file is a Word-saved package, which cannot be unzipped, spliced and rezipped (see
+the third trap below). Both automated routes are therefore closed, by design and permanently:
+**the docx is now the source of truth, not the builder.** Further changes go in as paste-ready
+text — `report_edits_to_paste.md` at the repository root is the worked example, with each block
+anchored to the sentence it follows or replaces. Entry 56 in `.claude/mistakes.md` explains why
+this one-way door was not anticipated.
+
+What follows describes the builder as it worked up to that point, and remains accurate for
+`SC4001 Project Report.docx`, the last fully generated version. It was **generated, not
+hand-edited**, so that no number in it could drift from the one in the write-up:
 
 ```bash
 uv run python -m figures.make_report_figures          # figures from analysis artefacts
@@ -1272,7 +1302,7 @@ python report/build_report.py <unpacked-docx-dir> .   # splice the body into the
   also enforces the handout's format requirements, which the template did not meet: the template
   was US Letter at Arial 11pt and the handout requires **A4 at Arial 10pt**.
 * To rebuild, unzip the docx to a scratch directory, run the builder against it, and rezip with
-  `zip -XrD`. Three traps are logged in `.claude/mistakes.md`: the table-of-contents field
+  `zip -XrD`. Four traps are logged in `.claude/mistakes.md`: the table-of-contents field
   contains a copy of every heading string, so a heading cannot be located by its text alone; the
   resulting XML should be checked with a tag-stack walk rather than a parser, which reports where
   an imbalance was detected and not where it began; and **never rebuild from a docx that Word has
@@ -1280,18 +1310,47 @@ python report/build_report.py <unpacked-docx-dir> .   # splice the body into the
   that tree gives a file Word then refuses as corrupted. Keep the pre-Word zip as the source for
   the next edit.
 * Opening the result once in Word is still required, to refresh the table-of-contents field and
-  to export the PDF; the cached page numbers are otherwise the template's.
+  to export the PDF; the cached page numbers are otherwise the template's. The fourth trap is on
+  that step: **drive Word against a file in the repository, never one under `%TEMP%`.** Word puts
+  a document opened from a temp path into Protected View, which is a modal state a COM caller
+  cannot see or answer and which `DisplayAlerts = 0` does not cover, so `Open()` never returns and
+  the script dies on its timeout with no error. The same bytes in the repository directory, opened
+  after setting `$word.AutomationSecurity = 1`, go from `Open()` to an exported PDF in ten
+  seconds. Two lesser points: use `$doc.Save()` or `SaveAs2($path, 16)` and
+  `ExportAsFixedFormat($path, 17)` with plain strings, never `SaveAs` with `[ref]` arguments; and
+  a script that throws before `$doc.Close($false)` leaves a headless `WINWORD` alive holding a
+  `~$*` lock, so clear those **only where `MainWindowHandle` is 0** and never kill a Word that has
+  a window, because that is a document someone has open.
+* `report/template_clean.docx` is the pre-Word lineage: 11 parts, the package the builder expects.
+  Rebuild from it, not from the submitted `SC4001 Project Report.docx`, which Word re-saved to 16
+  parts with fonts embedded. After a successful build, overwrite `template_clean.docx` with the
+  freshly zipped file **before** opening it in Word, so the lineage stays clean for the next edit.
 * The handout caps the main content at **10 pages**, excluding the cover page, contents page,
-  references and appendix. The current draft runs pages 3 to 10.
+  references and appendix. The body runs pages 3 to 10, which is 8 pages of main content; a page
+  break before the References heading and another before Appendix A put references on page 11 and
+  the appendices on page 12, so both fall outside the counted range. Measure the page numbers in
+  Word (`ComputeStatistics(2)`, and `Range.Information(3)` per heading) rather than reading them
+  off the table-of-contents field, which caches whatever the last refresh produced.
 
 ## Code submission folder
 
 `group_149_codes/` at the repository root is the code half of the NTULearn submission. It is a
 **copy**, not a second source tree: edit `Project/`, then rebuild the copy. It holds `src/`,
-`analysis/`, `notebooks/`, `kaggle/`, `jobs/`, `figures/make_report_figures.py`,
-`report/build_report.py`, `pyproject.toml`, `uv.lock`, its own reproduction `README.md`, and two
-small artefacts under `outputs/` (`endpoint-controls/`, `mutant-mechanism/`) so the figure script
-and the Section 6.2 and 6.6 numbers can be checked without a GPU. 86 files, 2.0 MB.
+`analysis/`, `notebooks/`, `kaggle/`, `figures/make_report_figures.py`,
+`report/build_report.py`, `pyproject.toml`, `uv.lock`, its own reproduction `README.md`, and four
+small artefacts under `outputs/` (`endpoint-controls/`, `mutant-mechanism/`, `shuffled-control/`,
+`kmer-ksweep/`) so the figure script and the Section 6.2, 6.3 and 6.6 numbers can be checked
+without a GPU.
+
+**Its `README.md` carries edits that exist nowhere else, so rebuilding the copy by overwriting it
+destroys them.** That happened once on 16 Nov 2026 and cost fifteen edits; entry 60 in
+`.claude/mistakes.md` has the detail. The corrections it carries over this README are: the k-mer
+sweep needs `--output-root` per k or every k overwrites `outputs/kmer/`; the confirmed hybrid runs
+use `--esm-proj-dim 96`, not 1280; `enable_internet` is true on `sc4001-phase5-esm-coldtarget` and
+`sc4001-phase14-davis-esm-segment-pooling`, which fetch ESM-2 weights, and false on the other 23;
+`src.train` is not a shell command; and the DANN run needs `notebooks/03_external_kinases.ipynb`
+executed first for `data/processed/external_kinases.csv`. `jobs/` and `kaggle/sc4001-tpu-probe/`
+are excluded from the copy on purpose - nothing in the report comes from either.
 
 Excluded deliberately: `data/raw/` (third-party, not ours to redistribute), `data/processed/`
 (rebuilt by `notebooks/01_data.ipynb`), checkpoints, `outputs/kaggle_logs/`, `__pycache__`, and
